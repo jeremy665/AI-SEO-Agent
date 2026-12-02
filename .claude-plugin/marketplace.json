@@ -1,0 +1,17 @@
+{
+  "name": "the-seo-agent",
+  "description": "Free open-source SEO and AI search (AEO) skills for Claude Code from The SEO Agent (theseoagent.ai)",
+  "owner": {
+    "name": "The SEO Agent",
+    "url": "https://www.theseoagent.ai"
+  },
+  "plugins": [
+    {
+      "name": "seo-aeo-audit",
+      "source": "./",
+      "description": "Free MIT SEO + AEO audit for Claude Code. Checks technical SEO, AI crawlers, JS rendering, schema, pricing visibility, buyer-question AI search visibility, competitor source gaps, and drafts ranked fixes. Zero API keys.",
+      "license": "MIT",
+      "homepage": "https://github.com/jeremy665/AI-SEO-Agent"
+    }
+  ]
+}

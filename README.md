@@ -1,75 +1,82 @@
-# AI SEO Agent: free SEO skills for AI coding agents
+# AI SEO Agent: Free Open-Source SEO + AEO Skill for Claude Code
 
-Install every skill with one line:
+Run a complete technical SEO and AI search (AEO) audit directly from your coding agent. Zero API keys, zero accounts, zero paid tools. MIT licensed.
+
+## Install in Claude Code (2 lines)
+
+```text
+/plugin marketplace add jeremy665/AI-SEO-Agent
+/plugin install seo-aeo-audit@the-seo-agent
+```
+
+Then ask Claude Code:
+
+```text
+run an SEO + AEO audit for example.com
+```
+
+Or run `/seo-aeo-audit` directly.
+
+### Install from terminal
+
+```bash
+claude plugin marketplace add jeremy665/AI-SEO-Agent
+claude plugin install seo-aeo-audit@the-seo-agent
+```
+
+### Other coding agents (Cursor, Codex, Antigravity, skills CLI)
+
+Install all skills via the skills CLI:
 
 ```bash
 npx skills add jeremy665/AI-SEO-Agent
 ```
 
-Install one check on its own:
+Or clone this repo and point your agent at `skills/seo-aeo-audit/SKILL.md`. The included Python helper scripts use only the Python 3 standard library. Run their unit tests anytime:
 
-- AI Overview check: `npx skills add jeremy665/AI-SEO-Agent --skill ai-overview-visibility`
-- Core update check: `npx skills add jeremy665/AI-SEO-Agent --skill core-update-check`
-
-Add `-g` to install for all your projects. Works in Claude Code and the other agents the skills CLI supports. No account and no API key.
-
-## Start here: does Google's AI answer cite your site?
-
-`ai-overview-visibility` checks whether Google's AI Overview, the AI answer at the top of the results, cites your site when buyers search the questions that come before a purchase. When it does not, it shows which pages are cited instead and what they do that your pages do not.
-
-1. It reads your site and writes 15 to 25 real buyer questions for your topic. Then it stops so you can approve, edit or cut them.
-2. It searches each approved question and records the AI answer and the sources linked to it. Every citation comes with the exact URL and a short quote from that page.
-3. It compares the cited pages with yours: format, how directly they answer, structure, what they cover, freshness, schema, and how easy the answer is to lift out.
-4. It writes a gap report with page fixes ranked by impact and effort, plus rewrite instructions for your top pages.
-
-A search that failed or did not load is reported as failed, never as "not cited". It never edits your site.
-
-To read Google's AI Overview, your agent needs a browser tool. Without one, it asks you to search each question and paste the AI answer back. It can also check your agent's own web search answer, which it always labels as a separate source and never as Google.
-
-Try it:
-
-```text
-Use the ai-overview-visibility skill to check example.com for "proposal software for architects".
+```bash
+python3 -I skills/seo-aeo-audit/scripts/tests/test_scripts.py
 ```
 
-A full worked report for a made-up company: [fictional-gap-report.md](skills/ai-overview-visibility/examples/fictional-gap-report.md).
+## What `seo-aeo-audit` checks (SEO + AEO in one pass)
 
-## Core update check: what helps or hurts your site in a Google core update
+| Step | What it runs |
+| --- | --- |
+| Technical SEO & AI crawlers | Checks `robots.txt` per path for `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Google-Extended`, `Googlebot`, and `Bingbot`, probes your live CDN for silent 403/JS-challenge blocks, flags JS-only SPA shells, checks `<title>`, meta descriptions, H1s, canonicals, `noindex`, JSON-LD schema, pricing-as-plain-text, `llms.txt`, sitemaps, thin pages, and orphan pages across up to 40 crawled URLs. |
+| Buyer-question prompts | Builds 20 to 30 unbranded discovery questions split into **buyer words** vs **category words** (covering persona, budget, country, `"best X"`, `"alternatives to"`, `"X vs Y"`, and pricing), plus 5 separate branded accuracy questions. Stops once for you to approve or edit. |
+| AI answers | Runs every question through a clean Claude CLI session (empty folder, zero local memory contamination) and generates `seo-audit/paste-pack.md` for ChatGPT, Gemini, Perplexity, Google AI Mode, and Copilot, with 3-sample variance checks on your highest-intent prompts. |
+| Scoreboard & share of voice | Separates **mentions**, **own-site citations**, and actual **recommendations** (filtering homonym brand confusion), computes first-place rate, average position, share of voice vs competitors, buyer-word vs category-word gaps, untracked competitors, and open prompts where no vendor wins. |
+| Branded fact-check | Compares what AI engines claim about your pricing, tiers, features, and limits against your live site, tracing every wrong claim back to the third-party page cited. |
+| Competitor source gaps | Compares cited competitor pages with yours, checks Google organic overlap, and finds the YouTube videos, Reddit threads, best-of lists, and directories recommending competitors without naming you. |
+| Ranked fix list & drafts | Writes `seo-audit/report.md` with 5 to 15 evidence-backed SEO + AEO actions, then drafts ready-to-paste buyer-question pages, honest comparison/alternatives pages, FAQ blocks, `robots.txt`/schema patches, and outreach emails under `seo-audit/fixes/`. |
+| Rerun over time | Saves everything locally in `seo-audit/` so you can rerun the exact same prompts after shipping fixes and diff what moved. |
 
-`core-update-check` audits a live website against what Google's core updates reward and punish, using only your public sitemap and fetched HTML.
-
-1. It reads `robots.txt` and your sitemap to map your pages, spot publishing bursts or off-topic sections, and pick a real cross-section of 12 to 20 pages (plus any dropped URLs you name).
-2. It fetches each live page and checks seven areas: technical and indexation blockers, duplicate titles and metadata, scaled low-value content and contradicted claims, first-hand evidence, depth for longer multi-part questions, topic hubs and internal links, and site-wide trust signals.
-3. If you paste a Google Search Console export or use your own Search Console connection, it checks before and after clicks with a built-in small-sample noise check so normal swings on a small site do not get misread as a penalty.
-4. It writes `core-update-check-report.md`: a per-page scorecard, four triage buckets (fix now, merge or prune, strengthen, keep), and concrete rewrite instructions for your top pages.
-
-Every finding cites the exact URL and quotes what is on the live page. It never guesses rankings or traffic, never claims an "AI percentage" score, and never edits your site.
-
-Try it:
-
-```text
-Use the core-update-check skill to check example.com.
-```
-
-A full worked report for a made-up company: [fictional-core-update-report.md](skills/core-update-check/examples/fictional-core-update-report.md).
-
-## The other skills
+## All included MIT skills
 
 | Skill | What it does |
 | --- | --- |
-| `seo-workflow` | One full pass: site audit, keyword research, a 30-day plan, one finished article, and an HTML dashboard with a CSV export. |
-| `seo-site-audit` | Checks titles, meta descriptions, H1s, thin pages and internal links on your live site, with the URL for every fix. |
-| `seo-keyword-research` | Finds buying-intent keywords with Google Autocomplete and web search. Volumes are estimates and labelled as such. Can use your own Search Console data. |
-| `seo-content-writing` | Writes one fact-checked article, ready to publish, in the format the search calls for. |
-| `seo-content-review` | Reviews a draft for AI tells, unsupported claims and keyword stuffing, and returns a cleaned version. |
-| `seo-backlink-swaps` | Finds relevant sites to approach for a link swap or guest post, with a contact path for each. |
-| `seo-article-export` | Turns an article into clean Markdown, HTML and the SEO fields to paste into your CMS. |
+| `seo-aeo-audit` | Flagship complete SEO + AEO audit: technical SEO, AI crawlers, 20 to 30 buyer-question AI visibility run, competitor source gaps, ranked fix list, and ready-to-paste drafts. |
+| `ai-overview-visibility` | Focused check on whether Google's AI Overview cites your site for buyer queries, with verbatim source excerpts and rewrite instructions. |
+| `core-update-check` | Audits 12 to 20 live pages against Google core update quality and structure signals, sorting URLs into fix, merge/prune, strengthen, or keep. |
+| `seo-workflow` | One full SEO pass: site audit, keyword research, a 30-day calendar, one finished article, and an HTML dashboard with CSV export. |
+| `seo-site-audit` | Fast on-page SEO check for titles, metas, H1s, thin pages, and internal links. |
+| `seo-keyword-research` | Finds buying-intent keywords with Google Autocomplete, web search, and optional Search Console exports. |
+| `seo-content-writing` | Drafts one source-checked article in the format the search query expects. |
+| `seo-content-review` | Audits a draft for AI tells, unsupported claims, and keyword stuffing. |
+| `seo-backlink-swaps` | Finds relevant sites for link swaps or guest contributions with contact paths. |
+| `seo-article-export` | Formats an article into clean Markdown, HTML, and CMS metadata fields. |
 
-Every skill is free. Each one runs on your own agent with its own web tools, and none of them calls our servers or a paid API. Each skill's instructions are in `skills/<name>/SKILL.md`, so you can read exactly what it will do before you install it.
+Every skill is completely standalone. None of the free audit steps call our servers or require an API key.
 
-## The paid product
+## What this repo does not do
 
-These skills do the work once, by hand. [The SEO Agent](https://www.theseoagent.ai/?utm_source=skill&utm_medium=github&utm_campaign=ai-seo-agent&utm_content=readme) does it every day: keyword research from real search data, one fact-checked article a day, and publishing to WordPress, Webflow, Shopify, Wix, Ghost, Framer or a webhook. [Start for US$1](https://www.theseoagent.ai/onboarding?utm_source=skill&utm_medium=github&utm_campaign=ai-seo-agent&utm_content=readme-start). That covers three days and your first 3 articles for new accounts. Then it is US$99 a month, and you can cancel in the app.
+These skills run one careful snapshot locally on demand. They do not run weekly multi-engine schedules, monitor changes with history, write 30 source-checked SEO + AEO articles a month from live search data, or auto-publish to WordPress, Shopify, Webflow, Wix, Ghost, Framer, or webhooks.
+
+That automated workflow is what [The SEO Agent](https://www.theseoagent.ai/?utm_source=free-skill&utm_medium=github) builds for US$99/mo flat (new accounts can [Start for US$1](https://www.theseoagent.ai/onboarding?utm_source=free-skill&utm_medium=github) for 3 days and their first 3 articles, and also connect via our [Claude SEO Connector & MCP](https://www.theseoagent.ai/claude-seo-connector)). Each `seo-audit/report.md` includes a single clearly labeled note at the end from our team, and nothing in the free skill depends on a paid account.
+
+## Contributing
+
+Issues and pull requests are welcome: new crawler checks, improved scoring rules, or fixes when search and AI engines change behavior.
 
 ## License
 

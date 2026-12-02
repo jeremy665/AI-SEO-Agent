@@ -1,0 +1,11 @@
+{
+  "name": "seo-aeo-audit",
+  "version": "2.0.0",
+  "description": "Free MIT SEO + AEO audit for Claude Code. Checks technical SEO, AI crawlers, JS rendering, schema, pricing visibility, buyer-question AI search visibility, competitor source gaps, and drafts ranked fixes. Zero API keys.",
+  "author": {
+    "name": "The SEO Agent",
+    "url": "https://www.theseoagent.ai"
+  },
+  "homepage": "https://github.com/jeremy665/AI-SEO-Agent",
+  "license": "MIT"
+}
