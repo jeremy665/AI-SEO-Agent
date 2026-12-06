@@ -83,6 +83,22 @@ python3 <this skill's folder>/scripts/run_loop.py \
   --model sonnet
 ```
 
+To run the exact same loop at **$0.00** using OpenCode CLI and built-in keyless free models (with automatic `429` fallback rotation), pass `--agent opencode`:
+
+```bash
+python3 <this skill's folder>/scripts/run_loop.py \
+  --agent opencode \
+  --model opencode/flint-40b-free \
+  --fallback-models opencode/tinsel-alpha-free,opencode/seaglass-alpha-free \
+  --repo . \
+  --dist ./dist \
+  --origin https://yoursite.com \
+  --build-cmd "npm run build" \
+  --verify-cmd "npm run check" \
+  --out ./seo-loop-free \
+  --rounds 20
+```
+
 ### What `run_loop.py` saves
 
 | Output | Contents |

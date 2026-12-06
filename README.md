@@ -24,6 +24,23 @@ claude plugin marketplace add jeremy665/AI-SEO-Agent
 claude plugin install seo-aeo-audit@the-seo-agent
 ```
 
+### Run for $0 with OpenCode CLI (No Paid Claude)
+
+Want to run `seo-overnight-loop` and `seo-aeo-audit` at **$0.00 token cost** with zero API keys and zero credit card? Install OpenCode CLI and pass `--agent opencode` with `--fallback-models`:
+
+```bash
+curl -fsSL https://opencode.ai/install | bash
+python3 skills/seo-overnight-loop/scripts/run_loop.py \
+  --agent opencode \
+  --model opencode/flint-40b-free \
+  --fallback-models opencode/tinsel-alpha-free,opencode/seaglass-alpha-free \
+  --repo . --dist ./dist --origin https://yoursite.com \
+  --build-cmd "npm run build" --verify-cmd "npm run check" \
+  --out ./seo-loop-free --rounds 20
+```
+
+See the full tested setup guide, starter [`opencode/opencode.json`](opencode/opencode.json), and 20-round `$0` vs Paid Claude head-to-head breakdown in [`docs/opencode-zero-dollar.md`](docs/opencode-zero-dollar.md).
+
 ### Other coding agents (Cursor, Codex, Antigravity, skills CLI)
 
 Install all skills via the skills CLI:

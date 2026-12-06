@@ -222,10 +222,30 @@ class LoopScorerTests(unittest.TestCase):
             lines = [
                 json.dumps({"type": "system", "subtype": "init", "cwd": "/tmp/site", "model": "claude-sonnet-4-6"}),
                 json.dumps({"type": "assistant", "message": {"content": [{"type": "text", "text": "Done.\nHYPOTHESIS: Add explicit AI crawler allow rules to robots.txt"}]}}),
+                json.dumps({"type": "result", "total_cost_usd": 0.14, "usage": {"input_tokens": 1200, "output_tokens": 300, "cache_read_input_tokens": 5000, "cache_creation_input_tokens": 800}}),
             ]
             p.write_text("\n".join(lines) + "\n", encoding="utf-8")
             hyp = run_loop.extract_hypothesis_from_stream(p, fallback="fallback")
             self.assertEqual(hyp, "Add explicit AI crawler allow rules to robots.txt")
+            usage = run_loop.extract_usage_from_stream(p)
+            self.assertAlmostEqual(usage["cost_usd"], 0.14)
+            self.assertEqual(usage["output_tokens"], 300)
+
+    def test_extract_opencode_stream_hypothesis_and_zero_cost(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "round-001.jsonl"
+            lines = [
+                json.dumps({"type": "tool_use", "part": {"type": "tool", "tool": "edit"}}),
+                json.dumps({"type": "text", "part": {"type": "text", "text": "Updated file.\nHYPOTHESIS: Add llms.txt discovery file"}}),
+                json.dumps({"type": "step_finish", "part": {"cost": 0, "tokens": {"input": 4200, "output": 120, "reasoning": 40, "cache": {"read": 1000, "write": 0}}}}),
+            ]
+            p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            hyp = run_loop.extract_hypothesis_from_stream(p, fallback="fallback")
+            self.assertEqual(hyp, "Add llms.txt discovery file")
+            usage = run_loop.extract_usage_from_stream(p)
+            self.assertEqual(usage["cost_usd"], 0.0)
+            self.assertEqual(usage["tool_calls"], 1)
+            self.assertEqual(usage["input_tokens"], 4200)
 
     def test_safe_git_repo_blocks_main(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

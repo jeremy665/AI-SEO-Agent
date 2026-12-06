@@ -22,6 +22,7 @@ import argparse
 import json
 import os
 import shlex
+import shutil
 import subprocess
 import sys
 import time
@@ -42,6 +43,8 @@ def run_shell(cmd: str, cwd: Path, env: dict[str, str] | None = None, timeout: i
         env=env,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=timeout,
     )
 
@@ -52,6 +55,8 @@ def git(args: list[str], cwd: Path, check: bool = True) -> subprocess.CompletedP
         cwd=str(cwd),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
     if check and proc.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)} failed: {proc.stderr.strip() or proc.stdout.strip()}")
@@ -139,12 +144,17 @@ def extract_hypothesis_from_stream(stream_path: Path, fallback: str) -> str:
                 obj = json.loads(raw)
             except json.JSONDecodeError:
                 continue
-            if obj.get("type") == "assistant":
+            ev_type = obj.get("type")
+            if ev_type == "assistant":
                 for c in obj.get("message", {}).get("content", []) or []:
                     if c.get("type") == "text" and c.get("text"):
                         texts.append(str(c["text"]))
-            elif obj.get("type") == "result" and obj.get("result"):
+            elif ev_type == "result" and obj.get("result"):
                 texts.append(str(obj["result"]))
+            elif ev_type == "text":
+                part = obj.get("part") or {}
+                if isinstance(part, dict) and part.get("text"):
+                    texts.append(str(part["text"]))
     combined = "\n".join(texts)
     for line in reversed(combined.splitlines()):
         stripped = line.strip()
@@ -153,6 +163,91 @@ def extract_hypothesis_from_stream(stream_path: Path, fallback: str) -> str:
             if val:
                 return val[:140]
     return fallback
+
+
+def extract_usage_from_stream(stream_path: Path) -> dict[str, Any]:
+    usage: dict[str, Any] = {
+        "cost_usd": 0.0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 0,
+        "tool_calls": 0,
+    }
+    if not stream_path.exists():
+        return usage
+    seen_claude_result = False
+    for raw in stream_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        raw = raw.strip()
+        if not raw:
+            continue
+        try:
+            obj = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        ev_type = obj.get("type")
+        if ev_type == "assistant":
+            for c in obj.get("message", {}).get("content", []) or []:
+                if c.get("type") == "tool_use":
+                    usage["tool_calls"] += 1
+        elif ev_type == "result":
+            seen_claude_result = True
+            if isinstance(obj.get("total_cost_usd"), (int, float)):
+                usage["cost_usd"] += float(obj["total_cost_usd"])
+            u = obj.get("usage") or {}
+            usage["input_tokens"] += int(u.get("input_tokens") or 0)
+            usage["output_tokens"] += int(u.get("output_tokens") or 0)
+            usage["cache_read_tokens"] += int(u.get("cache_read_input_tokens") or 0)
+            usage["cache_write_tokens"] += int(u.get("cache_creation_input_tokens") or 0)
+        elif ev_type == "tool_use":
+            usage["tool_calls"] += 1
+        elif ev_type == "step_finish" and not seen_claude_result:
+            part = obj.get("part") or {}
+            if isinstance(part.get("cost"), (int, float)):
+                usage["cost_usd"] += float(part["cost"])
+            tok = part.get("tokens") or {}
+            usage["input_tokens"] += int(tok.get("input") or 0)
+            usage["output_tokens"] += int(tok.get("output") or 0)
+            usage["reasoning_tokens"] += int(tok.get("reasoning") or 0)
+            cache = tok.get("cache") or {}
+            usage["cache_read_tokens"] += int(cache.get("read") or 0)
+            usage["cache_write_tokens"] += int(cache.get("write") or 0)
+    usage["cost_usd"] = round(usage["cost_usd"], 6)
+    return usage
+
+
+def detect_opencode_free_limit(stream_path: Path) -> bool:
+    if not stream_path.exists():
+        return False
+    for raw in stream_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        raw = raw.strip()
+        if not raw:
+            continue
+        try:
+            obj = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        if obj.get("type") == "error":
+            err = obj.get("error") or {}
+            if err.get("type") == "provider.free-limit" or err.get("status") == 429:
+                return True
+    return False
+
+
+def resolve_opencode_bin(explicit: str = "") -> str:
+    if explicit:
+        return explicit
+    found = shutil.which("opencode")
+    if found:
+        return found
+    for candidate in (
+        Path.home() / ".local" / "bin" / "opencode",
+        Path.home() / ".opencode" / "bin" / "opencode",
+    ):
+        if candidate.exists() and os.access(candidate, os.X_OK):
+            return str(candidate)
+    return "opencode"
 
 
 def invoke_claude(
@@ -172,7 +267,7 @@ def invoke_claude(
     meta_file = session_jsonl.with_suffix(".meta.json")
     rel_prompt = os.path.relpath(prompt_file, session_jsonl.parent.parent)
     meta_file.write_text(
-        json.dumps({"prompt_file": rel_prompt, "model": model, "created_at": datetime.now(timezone.utc).isoformat()}, indent=2) + "\n",
+        json.dumps({"agent": "claude", "prompt_file": rel_prompt, "model": model, "created_at": datetime.now(timezone.utc).isoformat()}, indent=2) + "\n",
         encoding="utf-8",
     )
 
@@ -203,6 +298,65 @@ def invoke_claude(
             stdout=out_f,
             stderr=subprocess.PIPE,
             text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+        )
+    return proc.returncode, proc.stderr.strip()
+
+
+def invoke_opencode(
+    *,
+    repo: Path,
+    prompt_text: str,
+    session_jsonl: Path,
+    prompt_file: Path,
+    model: str,
+    timeout: int,
+    round_num: int,
+    opencode_bin: str = "",
+) -> tuple[int, str]:
+    prompt_file.parent.mkdir(parents=True, exist_ok=True)
+    prompt_file.write_text(prompt_text, encoding="utf-8")
+    session_jsonl.parent.mkdir(parents=True, exist_ok=True)
+
+    meta_file = session_jsonl.with_suffix(".meta.json")
+    rel_prompt = os.path.relpath(prompt_file, session_jsonl.parent.parent)
+    meta_file.write_text(
+        json.dumps({"agent": "opencode", "prompt_file": rel_prompt, "model": model, "created_at": datetime.now(timezone.utc).isoformat()}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    env = dict(os.environ)
+    # Guarantee $0 keyless execution by stripping paid API keys unless explicitly opted in
+    if not env.get("SEO_LOOP_KEEP_ENV_KEYS"):
+        for k in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY"):
+            env.pop(k, None)
+
+    binary = resolve_opencode_bin(opencode_bin)
+    cmd = [
+        binary,
+        "run",
+        "--model",
+        model,
+        "--format",
+        "json",
+        "--auto",
+        "--archived",
+        "--title",
+        f"seo-loop-r{round_num:03d}",
+        prompt_text,
+    ]
+    with session_jsonl.open("w", encoding="utf-8") as out_f:
+        proc = subprocess.run(
+            cmd,
+            cwd=str(repo),
+            env=env,
+            stdout=out_f,
+            stderr=subprocess.PIPE,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=timeout,
         )
     return proc.returncode, proc.stderr.strip()
@@ -218,14 +372,25 @@ def write_summary_report(
     baseline: dict[str, Any],
     final_report: dict[str, Any],
     rounds: list[dict[str, Any]],
+    agent: str = "claude",
+    model: str = "sonnet",
+    wall_clock_sec: float = 0.0,
 ) -> None:
     kept = [r for r in rounds if r["verdict"] == "KEEP"]
     reverted = [r for r in rounds if r["verdict"] == "REVERT"]
     noops = [r for r in rounds if r["verdict"] == "NOOP"]
     delta_total = round(final_report["total_score"] - baseline["total_score"], 2)
+    total_cost = round(sum(float(r.get("usage", {}).get("cost_usd", 0.0)) for r in rounds), 4)
+    total_input = sum(int(r.get("usage", {}).get("input_tokens", 0)) for r in rounds)
+    total_output = sum(int(r.get("usage", {}).get("output_tokens", 0)) for r in rounds)
+    total_cache_read = sum(int(r.get("usage", {}).get("cache_read_tokens", 0)) for r in rounds)
+    total_cache_write = sum(int(r.get("usage", {}).get("cache_write_tokens", 0)) for r in rounds)
+    total_tool_calls = sum(int(r.get("usage", {}).get("tool_calls", 0)) for r in rounds)
 
     summary = {
         "origin": origin,
+        "agent": agent,
+        "model": model,
         "branch": branch,
         "base_commit": base_commit,
         "final_commit": final_commit,
@@ -236,6 +401,15 @@ def write_summary_report(
         "baseline_score": baseline["total_score"],
         "final_score": final_report["total_score"],
         "score_delta": delta_total,
+        "wall_clock_sec": round(wall_clock_sec, 1),
+        "total_cost_usd": total_cost,
+        "tokens": {
+            "input": total_input,
+            "output": total_output,
+            "cache_read": total_cache_read,
+            "cache_write": total_cache_write,
+            "tool_calls": total_tool_calls,
+        },
         "baseline_pillars": baseline["pillars"],
         "final_pillars": final_report["pillars"],
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -245,9 +419,11 @@ def write_summary_report(
     md = [
         f"# Overnight Autonomous SEO + AEO Loop Report: {origin}",
         "",
+        f"- **Agent / Model:** `{agent}` (`{model}`)",
         f"- **Branch:** `{branch}` (`{base_commit}` -> `{final_commit}`)",
         f"- **Score:** `{baseline['total_score']:.2f}` -> **`{final_report['total_score']:.2f}` / 100.00** (`{delta_total:+.2f}`)",
         f"- **Rounds executed:** `{len(rounds)}` (`{len(kept)}` KEPT, `{len(reverted)}` REVERTED, `{len(noops)}` NOOP)",
+        f"- **Wall-clock time / Token cost:** `{wall_clock_sec:.1f}s` | `${total_cost:.2f}`",
         "",
         "## Pillar Breakdown",
         "",
@@ -289,14 +465,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--min-delta", type=float, default=0.01, help="Minimum score gain required to KEEP (default 0.01)")
     ap.add_argument("--target-score", type=float, default=99.5, help="Stop early once score reaches this target")
     ap.add_argument("--max-consecutive-reverts", type=int, default=8, help="Stop early after N consecutive reverts/noops")
-    ap.add_argument("--model", default="sonnet", help="Claude CLI model alias (default sonnet)")
-    ap.add_argument("--max-turns", type=int, default=12, help="Max agent tool turns per round (default 12)")
+    ap.add_argument("--agent", choices=["claude", "opencode"], default="claude", help="Coding agent CLI to run (claude or opencode)")
+    ap.add_argument("--model", default="", help="Model ID (default: sonnet for claude, opencode/flint-40b-free for opencode)")
+    ap.add_argument("--fallback-models", default="", help="Comma-separated fallback free models for opencode when a free model hits provider.free-limit (429)")
+    ap.add_argument("--opencode-bin", default="", help="Optional explicit path to opencode binary")
+    ap.add_argument("--max-turns", type=int, default=12, help="Max agent tool turns per round (claude only, default 12)")
     ap.add_argument("--agent-timeout", type=int, default=240, help="Seconds per agent round (default 240)")
     ap.add_argument("--build-timeout", type=int, default=180, help="Seconds per build command (default 180)")
     ap.add_argument("--extra-instructions", default="", help="Optional site-specific constraints appended to prompt")
     ap.add_argument("--allow-main", action="store_true", help="Allow running on main/master branch")
     ap.add_argument("--allow-dirty", action="store_true", help="Allow starting with uncommitted changes")
     args = ap.parse_args(argv)
+    if not args.model:
+        args.model = "opencode/flint-40b-free" if args.agent == "opencode" else "sonnet"
+    model_pool = [args.model] + [m.strip() for m in args.fallback_models.split(",") if m.strip() and m.strip() != args.model]
+    model_idx = 0
 
     repo = Path(args.repo).resolve()
     dist = Path(args.dist)
@@ -329,9 +512,10 @@ def main(argv: list[str] | None = None) -> int:
     print(loop_scorer.format_report(baseline), flush=True)
 
     rounds_log = out_dir / "rounds.jsonl"
-    combined_stream = out_dir / "claude-run-stream.jsonl"
+    combined_stream = out_dir / ("opencode-run-stream.jsonl" if args.agent == "opencode" else "claude-run-stream.jsonl")
     rounds: list[dict[str, Any]] = []
     consecutive_misses = 0
+    run_t0 = time.monotonic()
 
     for r in range(1, args.rounds + 1):
         if current["total_score"] >= args.target_score:
@@ -356,17 +540,45 @@ def main(argv: list[str] | None = None) -> int:
         session_file = sessions_dir / f"round-{r:03d}.jsonl"
         prompt_file = prompts_dir / f"round-{r:03d}.txt"
 
-        print(f"\n[seo-loop] === Round {r}/{args.rounds} | start={before_score:.2f} | top_gap={target_pillar} ===", flush=True)
+        active_model = model_pool[model_idx]
+        print(f"\n[seo-loop] === Round {r}/{args.rounds} ({args.agent}:{active_model}) | start={before_score:.2f} | top_gap={target_pillar} ===", flush=True)
         try:
-            rc, stderr = invoke_claude(
-                repo=repo,
-                prompt_text=prompt_text,
-                session_jsonl=session_file,
-                prompt_file=prompt_file,
-                model=args.model,
-                timeout=args.agent_timeout,
-                max_turns=args.max_turns,
-            )
+            if args.agent == "opencode":
+                rc, stderr = invoke_opencode(
+                    repo=repo,
+                    prompt_text=prompt_text,
+                    session_jsonl=session_file,
+                    prompt_file=prompt_file,
+                    model=active_model,
+                    timeout=args.agent_timeout,
+                    round_num=r,
+                    opencode_bin=args.opencode_bin,
+                )
+                while detect_opencode_free_limit(session_file) and model_idx + 1 < len(model_pool):
+                    prev_model = active_model
+                    model_idx += 1
+                    active_model = model_pool[model_idx]
+                    print(f"[seo-loop] Free model {prev_model} hit 429 free-limit -> switching to {active_model}", flush=True)
+                    rc, stderr = invoke_opencode(
+                        repo=repo,
+                        prompt_text=prompt_text,
+                        session_jsonl=session_file,
+                        prompt_file=prompt_file,
+                        model=active_model,
+                        timeout=args.agent_timeout,
+                        round_num=r,
+                        opencode_bin=args.opencode_bin,
+                    )
+            else:
+                rc, stderr = invoke_claude(
+                    repo=repo,
+                    prompt_text=prompt_text,
+                    session_jsonl=session_file,
+                    prompt_file=prompt_file,
+                    model=active_model,
+                    timeout=args.agent_timeout,
+                    max_turns=args.max_turns,
+                )
         except subprocess.TimeoutExpired:
             rc, stderr = 124, "agent_timeout"
 
@@ -375,7 +587,8 @@ def main(argv: list[str] | None = None) -> int:
                 cf.write(session_file.read_text(encoding="utf-8", errors="replace"))
 
         hypothesis = extract_hypothesis_from_stream(session_file, fallback=f"Round {r} {target_pillar} optimization")
-        changed_raw = git(["status", "--porcelain"], repo).stdout.strip()
+        round_usage = extract_usage_from_stream(session_file)
+        changed_raw = git(["status", "--porcelain"], repo).stdout
         files_changed = [line[3:].strip() for line in changed_raw.splitlines() if line.strip()]
 
         verdict = "REVERT"
@@ -446,6 +659,8 @@ def main(argv: list[str] | None = None) -> int:
         record = {
             "round": r,
             "timestamp": datetime.now(timezone.utc).isoformat(),
+            "agent": args.agent,
+            "model": active_model,
             "verdict": verdict,
             "hypothesis": hypothesis,
             "target_pillar": target_pillar,
@@ -459,6 +674,7 @@ def main(argv: list[str] | None = None) -> int:
             "pillars_before": before_pillars,
             "pillars_after": after_pillars,
             "session_file": f"sessions/round-{r:03d}.jsonl",
+            "usage": round_usage,
             "duration_sec": round(time.monotonic() - t0, 1),
         }
         rounds.append(record)
@@ -476,6 +692,7 @@ def main(argv: list[str] | None = None) -> int:
     (out_dir / "kept-fixes.diff").write_text(kept_diff, encoding="utf-8")
     (out_dir / "final.json").write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8")
 
+    models_used = sorted({r.get("model", args.model) for r in rounds}) or [args.model]
     write_summary_report(
         out_dir=out_dir,
         origin=args.origin,
@@ -485,6 +702,9 @@ def main(argv: list[str] | None = None) -> int:
         baseline=baseline,
         final_report=current,
         rounds=rounds,
+        agent=args.agent,
+        model=", ".join(models_used),
+        wall_clock_sec=time.monotonic() - run_t0,
     )
     print(f"\n[seo-loop] COMPLETE: {baseline['total_score']:.2f} -> {current['total_score']:.2f} ({len(rounds)} rounds)", flush=True)
     return 0
