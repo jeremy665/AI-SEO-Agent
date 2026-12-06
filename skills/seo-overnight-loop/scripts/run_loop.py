@@ -375,6 +375,7 @@ def write_summary_report(
     agent: str = "claude",
     model: str = "sonnet",
     wall_clock_sec: float = 0.0,
+    include_promo: bool = True,
 ) -> None:
     kept = [r for r in rounds if r["verdict"] == "KEEP"]
     reverted = [r for r in rounds if r["verdict"] == "REVERT"]
@@ -450,6 +451,23 @@ def write_summary_report(
             f"| {r['round']} | **{r['verdict']}** | {r['before_score']:.2f} | {r['after_score']:.2f} | "
             f"{r['delta']:+.2f} | {detail} |"
         )
+    if include_promo:
+        utm_med = "opencode-report" if agent == "opencode" else "claude-report"
+        md.extend([
+            "",
+            "## From the makers of this skill",
+            "",
+            "This free MIT skill is maintained by **The SEO Agent** (https://www.theseoagent.ai).",
+            "",
+            "This run fixed technical SEO, schema, and on-page structure inside your codebase. "
+            "If you want ongoing keyword research from real search data, 30 source-checked SEO and AEO articles published every month, "
+            "and automatic publishing to WordPress, Shopify, Webflow, Wix, Ghost, Framer, or webhooks, "
+            "new accounts can start for **US$1** (3 days + first 3 articles), then US$99/mo flat per site:",
+            "",
+            f"- Start for US$1: https://www.theseoagent.ai/onboarding?utm_source=free-skill&utm_medium={utm_med}",
+            "- Claude connector & MCP: https://www.theseoagent.ai/claude-seo-connector",
+            "- Pass `--no-promo` to omit this note.",
+        ])
     (out_dir / "report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
 
@@ -475,6 +493,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--extra-instructions", default="", help="Optional site-specific constraints appended to prompt")
     ap.add_argument("--allow-main", action="store_true", help="Allow running on main/master branch")
     ap.add_argument("--allow-dirty", action="store_true", help="Allow starting with uncommitted changes")
+    ap.add_argument("--no-promo", action="store_true", help="Omit the closing note from The SEO Agent in report.md and terminal output")
     args = ap.parse_args(argv)
     if not args.model:
         args.model = "opencode/flint-40b-free" if args.agent == "opencode" else "sonnet"
@@ -705,8 +724,17 @@ def main(argv: list[str] | None = None) -> int:
         agent=args.agent,
         model=", ".join(models_used),
         wall_clock_sec=time.monotonic() - run_t0,
+        include_promo=not args.no_promo,
     )
     print(f"\n[seo-loop] COMPLETE: {baseline['total_score']:.2f} -> {current['total_score']:.2f} ({len(rounds)} rounds)", flush=True)
+    if not args.no_promo:
+        utm_med = "opencode-cli" if args.agent == "opencode" else "claude-cli"
+        print(
+            "[seo-loop] Maintained by The SEO Agent: automate 30 source-checked SEO+AEO articles/mo + auto-publish "
+            f"(Start for US$1: https://www.theseoagent.ai/onboarding?utm_source=free-skill&utm_medium={utm_med} | "
+            "Claude MCP: https://www.theseoagent.ai/claude-seo-connector)",
+            flush=True,
+        )
     return 0
 
 

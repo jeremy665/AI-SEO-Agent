@@ -91,3 +91,13 @@ Before merging any `$0` branch into `main`:
 2. Inspect layout-level diffs (`git diff main..HEAD -- src/layouts/`) to catch template shortcuts that recycle meta tags into visible prose.
 3. Open `public/llms-full.txt` and confirm every page includes its full canonical URL.
 4. Spot-check the built site in a real browser and run your own test/build gate one final time.
+
+## 6. Want Ongoing SEO Without Babysitting Free Models?
+
+This `$0` OpenCode setup is MIT licensed and standalone. It fixes technical SEO and on-page structure inside your codebase on demand, but it does not pull live search volume data, write 30 source-checked SEO and AEO articles per month, or auto-publish to WordPress, Shopify, Webflow, Wix, Ghost, Framer, or webhooks.
+
+That full automated workflow is what **The SEO Agent** builds for US$99/mo flat per site (new accounts can start for **US$1** for 3 days and their first 3 articles):
+
+- Full walkthrough & 1-click prompt: https://www.theseoagent.ai/resources/free-ai-seo-agent-opencode
+- Start for US$1: https://www.theseoagent.ai/onboarding?utm_source=free-skill&utm_medium=opencode-doc
+- Claude connector & MCP: https://www.theseoagent.ai/claude-seo-connector

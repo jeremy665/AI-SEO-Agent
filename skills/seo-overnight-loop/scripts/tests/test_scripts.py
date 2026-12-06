@@ -262,6 +262,37 @@ class LoopScorerTests(unittest.TestCase):
             branch, _ = run_loop.ensure_safe_git_repo(repo, allow_main=False, allow_dirty=False)
             self.assertEqual(branch, "seo-loop")
 
+    def test_summary_report_promo_default_and_opt_out(self) -> None:
+        base = {"total_score": 67.81, "pillars": {"ai_discovery": 5.0}}
+        final = {"total_score": 95.61, "pillars": {"ai_discovery": 10.0}}
+        rounds = [{
+            "round": 1, "verdict": "KEEP", "before_score": 67.81, "after_score": 95.61,
+            "delta": 27.8, "hypothesis": "Add llms.txt", "usage": {"cost_usd": 0.0},
+        }]
+        with tempfile.TemporaryDirectory() as tmp:
+            out_default = Path(tmp) / "default"
+            out_default.mkdir()
+            run_loop.write_summary_report(
+                out_dir=out_default, origin="https://example.test", branch="seo-loop",
+                base_commit="abc", final_commit="def", baseline=base, final_report=final,
+                rounds=rounds, agent="opencode", model="opencode/tinsel-alpha-free",
+            )
+            rep = (out_default / "report.md").read_text(encoding="utf-8")
+            self.assertIn("From the makers of this skill", rep)
+            self.assertIn("utm_medium=opencode-report", rep)
+            self.assertIn("US$1", rep)
+
+            out_optout = Path(tmp) / "optout"
+            out_optout.mkdir()
+            run_loop.write_summary_report(
+                out_dir=out_optout, origin="https://example.test", branch="seo-loop",
+                base_commit="abc", final_commit="def", baseline=base, final_report=final,
+                rounds=rounds, agent="opencode", model="opencode/tinsel-alpha-free",
+                include_promo=False,
+            )
+            rep2 = (out_optout / "report.md").read_text(encoding="utf-8")
+            self.assertNotIn("From the makers of this skill", rep2)
+
 
 if __name__ == "__main__":
     unittest.main()
