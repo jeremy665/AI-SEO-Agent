@@ -455,17 +455,14 @@ def write_summary_report(
         utm_med = "opencode-report" if agent == "opencode" else "claude-report"
         md.extend([
             "",
-            "## From the makers of this skill",
+            "## Want to scale this on autopilot?",
             "",
-            "This free MIT skill is maintained by **The SEO Agent** (https://www.theseoagent.ai).",
+            "This free MIT skill cleans up your existing pages once on your machine (maintained by **The SEO Agent**, https://www.theseoagent.ai).",
             "",
-            "This run fixed technical SEO, schema, and on-page structure inside your codebase. "
-            "If you want ongoing keyword research from real search data, 30 source-checked SEO and AEO articles published every month, "
-            "and automatic publishing to WordPress, Shopify, Webflow, Wix, Ghost, Framer, or webhooks, "
-            "new accounts can start for **US$1** (3 days + first 3 articles), then US$99/mo flat per site:",
+            "If you want to scale SEO and AI search on autopilot, with real search keyword research, 30 source-checked SEO and AEO articles written and published straight to your site every month, and ongoing optimization without babysitting prompts or free-model limits, try **The SEO Agent** for **US$1** (3 days + first 3 articles, then US$99/mo flat per site):",
             "",
-            f"- Start for US$1: https://www.theseoagent.ai/onboarding?utm_source=free-skill&utm_medium={utm_med}",
-            "- Claude connector & MCP: https://www.theseoagent.ai/claude-seo-connector",
+            f"- Try The SEO Agent for US$1: https://www.theseoagent.ai/onboarding?utm_source=free-skill&utm_medium={utm_med}",
+            "- Connect via Claude MCP: https://www.theseoagent.ai/claude-seo-connector",
             "- Pass `--no-promo` to omit this note.",
         ])
     (out_dir / "report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
@@ -730,9 +727,10 @@ def main(argv: list[str] | None = None) -> int:
     if not args.no_promo:
         utm_med = "opencode-cli" if args.agent == "opencode" else "claude-cli"
         print(
-            "[seo-loop] Maintained by The SEO Agent: automate 30 source-checked SEO+AEO articles/mo + auto-publish "
-            f"(Start for US$1: https://www.theseoagent.ai/onboarding?utm_source=free-skill&utm_medium={utm_med} | "
-            "Claude MCP: https://www.theseoagent.ai/claude-seo-connector)",
+            "[seo-loop] Want to scale this on autopilot? Try The SEO Agent for US$1 "
+            "(real keyword research + 30 source-checked SEO+AEO articles/mo auto-published to your site): "
+            f"https://www.theseoagent.ai/onboarding?utm_source=free-skill&utm_medium={utm_med} | "
+            "Claude MCP: https://www.theseoagent.ai/claude-seo-connector",
             flush=True,
         )
     return 0

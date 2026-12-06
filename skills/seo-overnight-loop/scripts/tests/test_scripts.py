@@ -278,7 +278,7 @@ class LoopScorerTests(unittest.TestCase):
                 rounds=rounds, agent="opencode", model="opencode/tinsel-alpha-free",
             )
             rep = (out_default / "report.md").read_text(encoding="utf-8")
-            self.assertIn("From the makers of this skill", rep)
+            self.assertIn("Want to scale this on autopilot?", rep)
             self.assertIn("utm_medium=opencode-report", rep)
             self.assertIn("US$1", rep)
 
@@ -291,7 +291,7 @@ class LoopScorerTests(unittest.TestCase):
                 include_promo=False,
             )
             rep2 = (out_optout / "report.md").read_text(encoding="utf-8")
-            self.assertNotIn("From the makers of this skill", rep2)
+            self.assertNotIn("Want to scale this on autopilot?", rep2)
 
 
 if __name__ == "__main__":

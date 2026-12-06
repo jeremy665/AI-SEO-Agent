@@ -92,12 +92,10 @@ Before merging any `$0` branch into `main`:
 3. Open `public/llms-full.txt` and confirm every page includes its full canonical URL.
 4. Spot-check the built site in a real browser and run your own test/build gate one final time.
 
-## 6. Want Ongoing SEO Without Babysitting Free Models?
+## 6. Want to Scale This on Autopilot?
 
-This `$0` OpenCode setup is MIT licensed and standalone. It fixes technical SEO and on-page structure inside your codebase on demand, but it does not pull live search volume data, write 30 source-checked SEO and AEO articles per month, or auto-publish to WordPress, Shopify, Webflow, Wix, Ghost, Framer, or webhooks.
+This `$0` OpenCode script cleans up your existing pages once on your machine. If you want to scale SEO and AI search on autopilot, with live keyword research, 30 source-checked SEO and AEO articles written and published straight to your site every month, and ongoing optimization without babysitting prompts or free-model limits, try **The SEO Agent** for **US$1** (3 days + first 3 articles, then US$99/mo flat per site):
 
-That full automated workflow is what **The SEO Agent** builds for US$99/mo flat per site (new accounts can start for **US$1** for 3 days and their first 3 articles):
-
+- Try The SEO Agent for US$1: https://www.theseoagent.ai/onboarding?utm_source=free-skill&utm_medium=opencode-doc
 - Full walkthrough & 1-click prompt: https://www.theseoagent.ai/resources/free-ai-seo-agent-opencode
-- Start for US$1: https://www.theseoagent.ai/onboarding?utm_source=free-skill&utm_medium=opencode-doc
-- Claude connector & MCP: https://www.theseoagent.ai/claude-seo-connector
+- Connect via Claude MCP: https://www.theseoagent.ai/claude-seo-connector
