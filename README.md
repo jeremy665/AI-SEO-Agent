@@ -72,7 +72,7 @@ Every skill is completely standalone. None of the free audit steps call our serv
 
 These skills run one careful snapshot locally on demand. They do not run weekly multi-engine schedules, monitor changes with history, write 30 source-checked SEO + AEO articles a month from live search data, or auto-publish to WordPress, Shopify, Webflow, Wix, Ghost, Framer, or webhooks.
 
-That automated workflow is what [The SEO Agent](https://www.theseoagent.ai/?utm_source=free-skill&utm_medium=github) builds for US$99/mo flat (new accounts can [Start for US$1](https://www.theseoagent.ai/onboarding?utm_source=free-skill&utm_medium=github) for 3 days and their first 3 articles, and also connect via our [Claude SEO Connector & MCP](https://www.theseoagent.ai/claude-seo-connector)). Each `seo-audit/report.md` includes a single clearly labeled note at the end from our team, and nothing in the free skill depends on a paid account.
+That automated workflow is what [The SEO Agent](https://www.theseoagent.ai/?utm_source=free-skill&utm_medium=github) builds for US$99/mo flat (new accounts can [Start for US$1](https://www.theseoagent.ai/onboarding?utm_source=free-skill&utm_medium=github) for 3 days and their first 3 articles, or install our **live official connector** in one click from the [Claude Directory](https://claude.ai/directory/connectors/the-seo-agent) / [Claude SEO Connector & MCP](https://www.theseoagent.ai/claude-seo-connector)). Each `seo-audit/report.md` includes a single clearly labeled note at the end from our team, and nothing in the free skill depends on a paid account.
 
 ## Contributing
 
