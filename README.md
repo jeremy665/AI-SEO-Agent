@@ -32,10 +32,11 @@ Install all skills via the skills CLI:
 npx skills add jeremy665/AI-SEO-Agent
 ```
 
-Or clone this repo and point your agent at `skills/seo-aeo-audit/SKILL.md`. The included Python helper scripts use only the Python 3 standard library. Run their unit tests anytime:
+Or clone this repo and point your agent at `skills/seo-aeo-audit/SKILL.md` or `skills/seo-overnight-loop/SKILL.md`. All included Python helper scripts use only the Python 3 standard library. Run their unit tests anytime:
 
 ```bash
 python3 -I skills/seo-aeo-audit/scripts/tests/test_scripts.py
+python3 -I skills/seo-overnight-loop/scripts/tests/test_scripts.py
 ```
 
 ## What `seo-aeo-audit` checks (SEO + AEO in one pass)
@@ -55,6 +56,7 @@ python3 -I skills/seo-aeo-audit/scripts/tests/test_scripts.py
 
 | Skill | What it does |
 | --- | --- |
+| `seo-overnight-loop` | Deterministic autonomous SEO + AEO fix loop with a 10-pillar 0 to 100 scorer, hard regression guardrails, and automatic git keep/revert commits (`rounds.jsonl`, `kept-fixes.diff`, `reverted-diffs/`). |
 | `seo-aeo-audit` | Flagship complete SEO + AEO audit: technical SEO, AI crawlers, 20 to 30 buyer-question AI visibility run, competitor source gaps, ranked fix list, and ready-to-paste drafts. |
 | `ai-overview-visibility` | Focused check on whether Google's AI Overview cites your site for buyer queries, with verbatim source excerpts and rewrite instructions. |
 | `core-update-check` | Audits 12 to 20 live pages against Google core update quality and structure signals, sorting URLs into fix, merge/prune, strengthen, or keep. |

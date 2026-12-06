@@ -9,7 +9,7 @@
     {
       "name": "seo-aeo-audit",
       "source": "./",
-      "description": "Free MIT SEO + AEO audit for Claude Code. Checks technical SEO, AI crawlers, JS rendering, schema, pricing visibility, buyer-question AI search visibility, competitor source gaps, and drafts ranked fixes. Zero API keys.",
+      "description": "Free MIT SEO + AEO audit and autonomous overnight SEO keep/revert loop for Claude Code. Checks technical SEO, AI crawlers, JS rendering, schema, pricing visibility, buyer-question AI search visibility, competitor source gaps, and runs deterministic git keep/revert fixes. Zero API keys.",
       "license": "MIT",
       "homepage": "https://github.com/jeremy665/AI-SEO-Agent"
     }

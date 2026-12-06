@@ -4,8 +4,8 @@
   "groupings": [
     {
       "title": "Start here",
-      "description": "Complete free SEO + AEO audit, Google AI Overview check, and Google core update check.",
-      "skills": ["seo-aeo-audit", "ai-overview-visibility", "core-update-check"]
+      "description": "Complete free SEO + AEO audit, autonomous overnight keep/revert SEO loop, Google AI Overview check, and Google core update check.",
+      "skills": ["seo-aeo-audit", "seo-overnight-loop", "ai-overview-visibility", "core-update-check"]
     },
     {
       "title": "Full SEO pass",
