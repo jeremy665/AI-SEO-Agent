@@ -67,6 +67,7 @@ python3 -I skills/seo-overnight-loop/scripts/tests/test_scripts.py
 | `seo-content-review` | Audits a draft for AI tells, unsupported claims, and keyword stuffing. |
 | `seo-backlink-swaps` | Finds relevant sites for link swaps or guest contributions with contact paths. |
 | `seo-article-export` | Formats an article into clean Markdown, HTML, and CMS metadata fields. |
+| `seo-publish` | Auto-detects Next.js, Astro, Hugo, Jekyll, or Docusaurus blog layout, runs SEO and MDX safety checks, and opens a clean GitHub Pull Request (or publishes via connected MCP CMS tools). |
 
 Every skill is completely standalone. None of the free audit steps call our servers or require an API key.
 

@@ -5,12 +5,19 @@
     {
       "title": "Start here",
       "description": "Complete free SEO + AEO audit, autonomous overnight keep/revert SEO loop, Google AI Overview check, and Google core update check.",
-      "skills": ["seo-aeo-audit", "seo-overnight-loop", "ai-overview-visibility", "core-update-check"]
+      "skills": [
+        "seo-aeo-audit",
+        "seo-overnight-loop",
+        "ai-overview-visibility",
+        "core-update-check"
+      ]
     },
     {
       "title": "Full SEO pass",
       "description": "Audit, keyword research, a 30-day plan, one finished article and a dashboard, in one run.",
-      "skills": ["seo-workflow"]
+      "skills": [
+        "seo-workflow"
+      ]
     },
     {
       "title": "Single steps",
@@ -21,7 +28,8 @@
         "seo-content-writing",
         "seo-content-review",
         "seo-backlink-swaps",
-        "seo-article-export"
+        "seo-article-export",
+        "seo-publish"
       ]
     }
   ]
