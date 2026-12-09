@@ -7,5 +7,7 @@
     "url": "https://www.theseoagent.ai"
   },
   "homepage": "https://github.com/jeremy665/AI-SEO-Agent",
-  "license": "MIT"
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://www.theseoagent.ai/privacy"
 }
