@@ -9,5 +9,19 @@
   "homepage": "https://www.theseoagent.ai/claude-seo-connector",
   "license": "MIT",
   "icon": ".claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://www.theseoagent.ai/privacy"
+  "privacyPolicyUrl": "https://www.theseoagent.ai/privacy",
+  "displayName": "The SEO Agent",
+  "keywords": [
+    "seo",
+    "aeo",
+    "search-console",
+    "keyword-research",
+    "site-audit",
+    "content-marketing",
+    "cms-publishing"
+  ],
+  "repository": "https://github.com/jeremy665/AI-SEO-Agent",
+  "supportUrl": "https://www.theseoagent.ai/contact",
+  "documentationUrl": "https://www.theseoagent.ai/connect/mcp",
+  "termsOfServiceUrl": "https://www.theseoagent.ai/terms"
 }
