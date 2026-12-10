@@ -1,0 +1,13 @@
+{
+  "name": "the-seo-agent",
+  "displayName": "The SEO Agent",
+  "version": "2.0.0",
+  "description": "SEO and AI Search (AEO) skills plus hosted OAuth 2.1 remote MCP server (23 read/write tools, 0 delete tools) for Google Search Console quick wins, technical SEO audits, real-volume keyword research, article briefs, workspace drafts, and confirmed CMS publishing.",
+  "author": {
+    "name": "The SEO Agent",
+    "email": "jeremy@theseoagent.ai"
+  },
+  "license": "MIT",
+  "keywords": ["seo", "aeo", "search-console", "keyword-research", "mcp", "skills", "marketing", "cms"],
+  "logo": ".claude-plugin/icon.png"
+}
