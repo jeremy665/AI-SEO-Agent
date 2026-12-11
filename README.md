@@ -1,5 +1,7 @@
 # AI SEO Agent: Free Open-Source SEO + AEO Skill for Claude Code
 
+[![SPONSORED BY E2B FOR STARTUPS](https://img.shields.io/badge/SPONSORED%20BY-E2B%20FOR%20STARTUPS-ff3001?style=for-the-badge&labelColor=black)](https://e2b.dev/startups)
+
 Run a complete technical SEO and AI search (AEO) audit directly from your coding agent. Zero API keys, zero accounts, zero paid tools. MIT licensed.
 
 ## Install in Claude Code (2 lines)
