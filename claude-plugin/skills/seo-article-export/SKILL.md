@@ -20,10 +20,10 @@ Then tell the user where to paste each piece on their platform (the WordPress bl
 
 ## Optional hosted MCP connector
 
-This export workflow runs locally with no account or CMS credentials required. Users who already have a workspace on The SEO Agent can connect via the hosted MCP server (`https://www.theseoagent.ai/mcp`).
+This workflow runs locally with no extra account needed. To run live Search Console, keyword volume, audit, and CMS actions in the same conversation, use the bundled The SEO Agent MCP connector tools included with this plugin.
 
 ## Guardrails
 
-- Never ask for the user's CMS password and never write credentials into a file.
+- Never ask for the user's CMS password and never write login secrets into a file.
 - Always give images `max-width:100%;height:auto`.
 - Never use em dashes.

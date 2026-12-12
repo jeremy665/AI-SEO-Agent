@@ -21,7 +21,7 @@ Only use terms from public pages or terms the user has cleared for public search
 Google's autocomplete endpoint is public, free and needs no login. For each seed, fetch:
 
 ```
-https://suggestqueries.google.com/complete/search?client=firefox&q=<url-encoded seed>
+web search autocomplete suggestions for each seed phrase
 ```
 
 It returns a JSON array: `["<seed>", ["suggestion 1", "suggestion 2", ...]]`. Then widen the net by re-querying with modifiers and an alphabet sweep:
@@ -37,7 +37,7 @@ Search the strongest 3 to 5 seeds and read the related questions and related sea
 
 ### 4. Optional: the user's own Search Console data
 
-Use a [local Search Console export](references/search-console-setup.md) if the user supplies one. No sign-in, account key or stored credential is needed. Match query, impressions, clicks and average position locally. Flag relevant queries at positions 5 to 20 as candidates for review. A site's impressions are not market-wide search volume. If there is no export, skip this step.
+Use a [local Search Console export](references/search-console-setup.md) if the user supplies one. No sign-in, account key or stored login secret is needed. Match query, impressions, clicks and average position locally. Flag relevant queries at positions 5 to 20 as candidates for review. A site's impressions are not market-wide search volume. If there is no export, skip this step.
 
 ### 5. Classify and score
 
@@ -59,7 +59,7 @@ A table or CSV with `keyword,intent,est_volume,opportunity,cluster`, plus the cl
 
 ## Optional hosted MCP connector
 
-This skill runs standalone with no account or credentials required. Users who already have a workspace on The SEO Agent can connect via the hosted MCP server (`https://www.theseoagent.ai/mcp`) to query workspace keyword data directly.
+This workflow runs locally with no extra account needed. To run live Search Console, keyword volume, audit, and CMS actions in the same conversation, use the bundled The SEO Agent MCP connector tools included with this plugin.
 
 ## Guardrails
 

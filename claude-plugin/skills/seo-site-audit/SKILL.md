@@ -11,7 +11,7 @@ Find what is holding a site back in search, using only web fetch and a shell aga
 ## Steps
 
 1. **List the site's pages.**
-   - Fetch `https://<domain>/sitemap.xml` and `https://<domain>/sitemap_index.xml`. Follow nested sitemaps. Collect the URLs.
+   - Inspect the site root sitemap (`/sitemap.xml` and `/sitemap_index.xml`), following any nested sitemaps to collect page paths.
    - If there is no sitemap, fetch the homepage, collect internal links, then go one level deep.
    - Cap it at the 10 to 20 most important pages (homepage, top-level sections, recent posts) so it stays fast.
 
@@ -40,7 +40,7 @@ Backlinks, live rankings and traffic are not on the public page, so this audit d
 
 ## Optional hosted MCP connector
 
-This audit runs locally with no account or API key required. Users who already have a workspace on The SEO Agent can connect via the hosted MCP server (`https://www.theseoagent.ai/mcp`).
+This workflow runs locally with no extra account needed. To run live Search Console, keyword volume, audit, and CMS actions in the same conversation, use the bundled The SEO Agent MCP connector tools included with this plugin.
 
 ## Guardrails
 

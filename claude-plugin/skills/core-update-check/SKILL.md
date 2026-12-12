@@ -49,7 +49,7 @@ For the shape of a finished report, see [examples/fictional-core-update-report.m
 ### Actions
 
 1. Normalize the domain (prefer the live canonical host after redirects).
-2. Fetch `https://<domain>/robots.txt`, any `Sitemap:` URLs declared in `robots.txt`, plus `https://<domain>/sitemap.xml` and `https://<domain>/sitemap_index.xml`. Follow nested sitemaps.
+2. Inspect the site root `/robots.txt`, any declared `Sitemap:` entries, plus `/sitemap.xml` and `/sitemap_index.xml`, following nested sitemaps.
    - If no sitemap is available, fetch the homepage and collect internal links one level deep. Mark `sitemap: unavailable` and do not guess total site size.
 3. Inspect the URL inventory:
    - Total URL count and breakdown by URL pattern/section (core product or service pages, blog/guides, comparison/alternatives, programmatic/location/tag archives, legal/utility).
@@ -62,7 +62,7 @@ For the shape of a finished report, see [examples/fictional-core-update-report.m
    - 4 to 6 recent or representative editorial, blog, or programmatic pages (including any suspicious burst or off-topic URLs spotted in the sitemap).
    - 1 to 2 trust pages (`/about`, `/contact`, editorial or methodology page, if present).
    - Any specific dropped or priority URLs named by the user (always include these first).
-5. Fetch each sampled URL. Fetch raw HTML with a shell command (such as `curl`) when available; summarizing web-fetch tools strip `<head>` metadata, canonicals, JSON-LD, and byte lengths. If only a text-only fetch tool is available, mark unseen `<head>` fields `unknown`. Record final resolved URL, HTTP status code, redirect chain if any, and HTML byte length.
+5. Read each sampled page using an HTML-preserving page reader when available, since summarized fetch tools can omit `<head>` metadata, canonicals, JSON-LD, and byte lengths. If only a text-only reader is available, mark unseen `<head>` fields as `unknown`. Record final resolved path, HTTP status code, redirect chain if any, and document length.
 6. **SPA catch-all check:** compare the raw HTML of two distinct routes before grading content. If two different pages return byte-identical HTML shells, the site is client-rendered: note this plainly at the top of the report and do not report false duplicate titles or thin pages on those routes.
 
 ### Outputs
@@ -82,7 +82,7 @@ Before blaming content quality, rule out technical causes:
 - Non-200 HTTP statuses, redirect chains, or broken internal links among sampled pages.
 - `<meta name="robots">` containing `noindex` or `nofollow` on pages that should rank.
 - Missing, self-contradictory, or cross-page `<link rel="canonical">` tags (for example, blog posts pointing canonical to the homepage).
-- Signs of a recent platform or URL migration (broken old paths, mismatched canonical host, `http` vs `https` or `www` splits).
+- Signs of a recent platform or URL migration (broken old paths, mismatched canonical host, scheme or subdomain canonical splits).
 
 ### Check 2: Metadata review and duplicate templates
 
@@ -207,4 +207,4 @@ Save the finished report as `core-update-check-report.md` in the working directo
 
 ## Optional hosted MCP connector
 
-This check runs standalone with no account or API key required. Users who already have a workspace on The SEO Agent can connect via the hosted MCP server (`https://www.theseoagent.ai/mcp`). Never promise rankings or core-update recovery.
+This workflow runs locally with no extra account needed. To run live Search Console, keyword volume, audit, and CMS actions in the same conversation, use the bundled The SEO Agent MCP connector tools included with this plugin. Never promise rankings or core-update recovery.

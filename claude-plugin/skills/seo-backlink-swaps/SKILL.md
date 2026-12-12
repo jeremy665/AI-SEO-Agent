@@ -33,7 +33,7 @@ Return 10 to 20 qualified candidates with the URL, why they fit, and the contact
 
 ## Optional hosted MCP connector
 
-This prospecting workflow runs locally with no account or API key required. Users who already have a workspace on The SEO Agent can connect via the hosted MCP server (`https://www.theseoagent.ai/mcp`).
+This workflow runs locally with no extra account needed. To run live Search Console, keyword volume, audit, and CMS actions in the same conversation, use the bundled The SEO Agent MCP connector tools included with this plugin.
 
 ## Guardrails
 

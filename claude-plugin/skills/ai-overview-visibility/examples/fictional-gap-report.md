@@ -1,12 +1,12 @@
 # AI Overview visibility gap report
 
-> Worked format example only. Copper Finch, `copperfinch.example`, every cited source, every URL, every excerpt, and every finding in this file are fictional. The `.example` domains are reserved for documentation. This file is not live probe evidence.
+> Worked format example only. Copper Finch, `Copperfinch`, every cited source, every URL, every excerpt, and every finding in this file are fictional. The `.example` domains are reserved for documentation. This file is not live probe evidence.
 
 ## Scope
 
 | Field | Value |
 |---|---|
-| Target | Copper Finch, `copperfinch.example` |
+| Target | Copper Finch, `Copperfinch` |
 | Topic | Proposal and billing software for small architecture studios |
 | Buyer | Owners and operations leads at architecture studios with 2 to 20 staff |
 | Surface | Google AI Overview, read with a browser tool (fictional example) |
@@ -32,7 +32,7 @@ The citation rate excludes no-answer and failed probes. The brand mention withou
 
 | Status | Meaning in this report |
 |---|---|
-| cited | An attached source link resolved to `copperfinch.example` and the source page contained a supporting excerpt |
+| cited | An attached source link resolved to `Copperfinch` and the source page contained a supporting excerpt |
 | mentioned_not_cited | The answer named Copper Finch, but no attached source resolved to its domain |
 | not_cited | The answer and its citations were inspectable, the probe completed, and the target domain was absent |
 | no_ai_answer | The query completed and the tested surface showed no AI answer |
@@ -42,24 +42,24 @@ The citation rate excludes no-answer and failed probes. The brand mention withou
 
 | ID | Approved buyer question | Status | Sources attached to the answer | Target page | Short diagnosis |
 |---|---|---|---|---|---|
-| Q01 | What is the best proposal software for a small architecture firm? | cited | T01, S01, S02 | `copperfinch.example/architecture-proposals` | Target gives a direct category answer. Roundups add comparison criteria and alternatives. |
-| Q02 | Which architecture proposal software includes a fee calculator? | not_cited | S01 | `copperfinch.example/architecture-proposals` | Fee calculations appear only inside a long feature tour on the target page. |
-| Q03 | How should an architecture studio compare proposal software? | not_cited | S01, S02 | `copperfinch.example/architecture-proposals` | Cited pages expose a decision table with architecture-specific fields. |
-| Q04 | Which tools combine architecture proposals and invoicing? | cited | T01, S01 | `copperfinch.example/architecture-proposals` | Target states the proposal-to-invoice workflow directly and is extractable. |
-| Q05 | What is the best way to turn an architecture proposal into an invoice? | not_cited | S03 | `copperfinch.example/billing` | Cited page gives a numbered five-step workflow before its product list. |
-| Q06 | What software handles retainer billing for architecture firms? | not_cited | S03, S04 | `copperfinch.example/billing` | Target uses generic recurring-billing language and never names retainer drawdown. |
-| Q07 | How can architects track reimbursable expenses for clients? | not_cited | S04 | `copperfinch.example/billing` | Cited page defines reimbursable categories and approval evidence. |
-| Q08 | What is a good architecture invoice approval workflow? | no_ai_answer | none | `copperfinch.example/billing` | No AI answer appeared, so no citation winner is claimed. |
-| Q09 | What billing software fits a five-person architecture studio? | mentioned_not_cited | S01, S02 | `copperfinch.example` | Copper Finch appeared in answer text, but only roundup pages were linked as sources. |
-| Q10 | Should architects use industry billing software or general invoicing software? | not_cited | S02, S03 | `copperfinch.example/billing` | Target lacks a category comparison and the criteria that make the choice useful. |
-| Q11 | How much should billing software cost for a small architecture firm? | not_cited | S05 | `copperfinch.example/pricing` | Target shows plan prices but not cost by studio size, project count, or billing workflow. |
-| Q12 | Which architecture proposal tools include e-signatures? | cited | T02, S06 | `copperfinch.example/esignatures` | Target directly names the buyer, action, and signature audit trail. |
-| Q13 | How should architects bill for approved scope changes? | no_ai_answer | none | `copperfinch.example/billing` | No AI answer appeared, so the report records an opportunity, not a loss. |
-| Q14 | Can architecture invoice follow-up be automated? | probe_failed | unknown | `copperfinch.example/billing` | The answer surface timed out twice. Citation status remains unknown. |
-| Q15 | Is there one tool for architecture proposal templates and billing? | not_cited | S01, S03 | `copperfinch.example/architecture-proposals` | Target has both features but no single answer block that connects them. |
-| Q16 | What invoice software works for residential architects? | no_ai_answer | none | `copperfinch.example/billing` | No AI answer appeared on the tested surface. |
-| Q17 | Can an architecture firm adopt billing software without changing accounting systems? | not_cited | S07 | `copperfinch.example/integrations` | Target lists integrations but does not answer the migration-risk question. |
-| Q18 | How does an architecture studio switch from spreadsheets to billing software? | probe_failed | unknown | `copperfinch.example/integrations` | Search returned no usable answer evidence. It is not counted as not cited. |
+| Q01 | What is the best proposal software for a small architecture firm? | cited | T01, S01, S02 | `Copperfinch/architecture-proposals` | Target gives a direct category answer. Roundups add comparison criteria and alternatives. |
+| Q02 | Which architecture proposal software includes a fee calculator? | not_cited | S01 | `Copperfinch/architecture-proposals` | Fee calculations appear only inside a long feature tour on the target page. |
+| Q03 | How should an architecture studio compare proposal software? | not_cited | S01, S02 | `Copperfinch/architecture-proposals` | Cited pages expose a decision table with architecture-specific fields. |
+| Q04 | Which tools combine architecture proposals and invoicing? | cited | T01, S01 | `Copperfinch/architecture-proposals` | Target states the proposal-to-invoice workflow directly and is extractable. |
+| Q05 | What is the best way to turn an architecture proposal into an invoice? | not_cited | S03 | `Copperfinch/billing` | Cited page gives a numbered five-step workflow before its product list. |
+| Q06 | What software handles retainer billing for architecture firms? | not_cited | S03, S04 | `Copperfinch/billing` | Target uses generic recurring-billing language and never names retainer drawdown. |
+| Q07 | How can architects track reimbursable expenses for clients? | not_cited | S04 | `Copperfinch/billing` | Cited page defines reimbursable categories and approval evidence. |
+| Q08 | What is a good architecture invoice approval workflow? | no_ai_answer | none | `Copperfinch/billing` | No AI answer appeared, so no citation winner is claimed. |
+| Q09 | What billing software fits a five-person architecture studio? | mentioned_not_cited | S01, S02 | `Copperfinch` | Copper Finch appeared in answer text, but only roundup pages were linked as sources. |
+| Q10 | Should architects use industry billing software or general invoicing software? | not_cited | S02, S03 | `Copperfinch/billing` | Target lacks a category comparison and the criteria that make the choice useful. |
+| Q11 | How much should billing software cost for a small architecture firm? | not_cited | S05 | `Copperfinch/pricing` | Target shows plan prices but not cost by studio size, project count, or billing workflow. |
+| Q12 | Which architecture proposal tools include e-signatures? | cited | T02, S06 | `Copperfinch/esignatures` | Target directly names the buyer, action, and signature audit trail. |
+| Q13 | How should architects bill for approved scope changes? | no_ai_answer | none | `Copperfinch/billing` | No AI answer appeared, so the report records an opportunity, not a loss. |
+| Q14 | Can architecture invoice follow-up be automated? | probe_failed | unknown | `Copperfinch/billing` | The answer surface timed out twice. Citation status remains unknown. |
+| Q15 | Is there one tool for architecture proposal templates and billing? | not_cited | S01, S03 | `Copperfinch/architecture-proposals` | Target has both features but no single answer block that connects them. |
+| Q16 | What invoice software works for residential architects? | no_ai_answer | none | `Copperfinch/billing` | No AI answer appeared on the tested surface. |
+| Q17 | Can an architecture firm adopt billing software without changing accounting systems? | not_cited | S07 | `Copperfinch/integrations` | Target lists integrations but does not answer the migration-risk question. |
+| Q18 | How does an architecture studio switch from spreadsheets to billing software? | probe_failed | unknown | `Copperfinch/integrations` | Search returned no usable answer evidence. It is not counted as not cited. |
 
 ## Synthetic source evidence registry
 
@@ -67,63 +67,63 @@ Every citation ID in the table above maps to an exact fictional URL and a short 
 
 ### T01
 
-- URL: `https://copperfinch.example/architecture-proposals`
+- URL: `Copperfinch/architecture-proposals`
 - Observed update date: 2025-10-14
 - Verbatim source excerpt: "Copper Finch turns an architecture proposal into a client-ready scope, fee schedule, acceptance record, and draft invoice in one workflow."
 - Used by: Q01, Q04
 
 ### T02
 
-- URL: `https://copperfinch.example/esignatures`
+- URL: `Copperfinch/esignatures`
 - Observed update date: 2026-06-18
 - Verbatim source excerpt: "Architecture studios can send a proposal for signature, record the signer and timestamp, and keep the accepted scope beside the billing plan."
 - Used by: Q12
 
 ### S01
 
-- URL: `https://studioops.example/guides/architecture-proposal-software`
+- URL: `StudioOps/guides/architecture-proposal-software`
 - Observed update date: 2026-07-01
 - Verbatim source excerpt: "For a small architecture firm, compare proposal tools on fee calculation, reusable scope sections, e-signature, change tracking, and whether an accepted proposal can become an invoice without re-entry."
 - Used by: Q01, Q02, Q03, Q04, Q09, Q15
 
 ### S02
 
-- URL: `https://practicebuyer.example/reviews/architecture-studio-software`
+- URL: `PracticeBuyer/reviews/architecture-studio-software`
 - Observed update date: 2026-06-27
 - Verbatim source excerpt: "A five-person studio usually needs role-based review, fixed-fee and hourly billing, reimbursable tracking, and a clean export to its existing accounting ledger."
 - Used by: Q01, Q03, Q09, Q10, Q11
 
 ### S03
 
-- URL: `https://practicebuyer.example/guides/proposal-to-invoice-workflow`
+- URL: `PracticeBuyer/guides/proposal-to-invoice-workflow`
 - Observed update date: 2026-07-09
 - Verbatim source excerpt: "A reliable proposal-to-invoice workflow has five steps: approve scope, lock the fee basis, create billing milestones, record changes, and issue the invoice from approved work. For retainer work, apply each approved invoice against the retainer balance."
 - Used by: Q05, Q06, Q10, Q15
 
 ### S04
 
-- URL: `https://studiobackoffice.example/architecture/reimbursables-and-retainers`
+- URL: `StudioBackoffice/architecture/reimbursables-and-retainers`
 - Observed update date: 2026-05-22
 - Verbatim source excerpt: "Track printing, travel, consultants, and permit costs as reimbursables, attach evidence, route exceptions for approval, and draw retainers against issued invoices rather than project revenue."
 - Used by: Q06, Q07
 
 ### S05
 
-- URL: `https://smallpractice.example/buyers-guide/architecture-billing-cost`
+- URL: `SmallPractice/buyers-guide/architecture-billing-cost`
 - Observed update date: 2026-07-04
 - Verbatim source excerpt: "Evaluate total cost by staff seats, active projects, payment fees, accounting export, and the time required to rebuild proposals as invoices."
 - Used by: Q11
 
 ### S06
 
-- URL: `https://signflow.example/guides/architecture-proposal-esignature`
+- URL: `SignFlow/guides/architecture-proposal-esignature`
 - Observed update date: 2026-06-30
 - Verbatim source excerpt: "An architecture proposal signature record should bind the client, accepted scope, fee schedule, signer, and timestamp in one auditable event."
 - Used by: Q12
 
 ### S07
 
-- URL: `https://studiofinance.example/guides/billing-without-accounting-migration`
+- URL: `StudioFinance/guides/billing-without-accounting-migration`
 - Observed update date: 2026-07-12
 - Verbatim source excerpt: "A studio can change its proposal and billing workflow without replacing accounting if the new system exports customers, invoice totals, taxes, and payment status to the existing ledger."
 - Used by: Q17
@@ -132,13 +132,13 @@ Every citation ID in the table above maps to an exact fictional URL and a short 
 
 | Fictional domain | Questions cited on | Count |
 |---|---|---:|
-| `studioops.example` | Q01, Q02, Q03, Q04, Q09, Q15 | 6 |
-| `practicebuyer.example` | Q01, Q03, Q05, Q06, Q09, Q10, Q15 | 7 |
-| `studiobackoffice.example` | Q06, Q07 | 2 |
-| `smallpractice.example` | Q11 | 1 |
-| `signflow.example` | Q12 | 1 |
-| `studiofinance.example` | Q17 | 1 |
-| `copperfinch.example` | Q01, Q04, Q12 | 3 |
+| `StudioOps` | Q01, Q02, Q03, Q04, Q09, Q15 | 6 |
+| `PracticeBuyer` | Q01, Q03, Q05, Q06, Q09, Q10, Q15 | 7 |
+| `StudioBackoffice` | Q06, Q07 | 2 |
+| `SmallPractice` | Q11 | 1 |
+| `SignFlow` | Q12 | 1 |
+| `StudioFinance` | Q17 | 1 |
+| `Copperfinch` | Q01, Q04, Q12 | 3 |
 
 The counts describe this fictional approved set only. They do not measure universal visibility.
 
@@ -174,10 +174,10 @@ Inference: freshness and matching structured data may improve extractability, bu
 
 | Priority | Target page | Questions | Required change | Impact | Effort | Why now |
 |---:|---|---|---|---:|---|---|
-| 1 | `copperfinch.example/architecture-proposals` | Q02, Q03, Q04, Q09, Q15 | Add a direct category answer and architecture-specific comparison table above the feature tour | 5 | M | Five approved questions, repeated directness and table gap |
-| 2 | `copperfinch.example/billing` | Q05, Q06, Q07, Q10, Q17 | Rebuild the first half around proposal-to-invoice steps, retainers, reimbursables, and accounting continuity | 5 | M | Five high-intent questions and repeated entity gap |
-| 3 | `copperfinch.example/pricing` | Q11 | Add a studio-size cost table and total-cost explanation | 3 | S | One strong price question, low implementation effort |
-| 4 | `copperfinch.example/integrations` | Q17, Q18 | Add a no-accounting-migration answer and spreadsheet transition checklist | 3 | M | One confirmed gap and one failed probe to retest |
+| 1 | `Copperfinch/architecture-proposals` | Q02, Q03, Q04, Q09, Q15 | Add a direct category answer and architecture-specific comparison table above the feature tour | 5 | M | Five approved questions, repeated directness and table gap |
+| 2 | `Copperfinch/billing` | Q05, Q06, Q07, Q10, Q17 | Rebuild the first half around proposal-to-invoice steps, retainers, reimbursables, and accounting continuity | 5 | M | Five high-intent questions and repeated entity gap |
+| 3 | `Copperfinch/pricing` | Q11 | Add a studio-size cost table and total-cost explanation | 3 | S | One strong price question, low implementation effort |
+| 4 | `Copperfinch/integrations` | Q17, Q18 | Add a no-accounting-migration answer and spreadsheet transition checklist | 3 | M | One confirmed gap and one failed probe to retest |
 | 5 | new_page_required | Q13, Q14, Q16 | Draft a greenfield billing-workflow guide after these questions produce usable answer evidence | 2 | L | Current evidence is no-answer or failed, so priority stays lower |
 
 Impact uses buyer intent, question coverage, and recurrence. Effort reflects the actual page work. It does not estimate search volume.
@@ -186,7 +186,7 @@ Impact uses buyer intent, question coverage, and recurrence. Effort reflects the
 
 ### Page 1: architecture proposals
 
-- Current URL: `https://copperfinch.example/architecture-proposals`
+- Current URL: `Copperfinch/architecture-proposals`
 - Target questions: Q02, Q03, Q04, Q09, Q15.
 - Insert location: directly below the H1 and one-sentence product summary.
 - Add a 60 to 80 word answer block that starts with the explicit subject "Architecture proposal software" and states who it is for, which decision it solves, and the five criteria a small studio should compare.
@@ -199,7 +199,7 @@ Impact uses buyer intent, question coverage, and recurrence. Effort reflects the
 
 ### Page 2: billing
 
-- Current URL: `https://copperfinch.example/billing`
+- Current URL: `Copperfinch/billing`
 - Target questions: Q05, Q06, Q07, Q10, Q17.
 - Replace the opening feature carousel with a five-step visible workflow: approved scope, fee basis, billing milestones, change record, and invoice issue.
 - Follow it with two 50 to 70 word standalone answer blocks: one for retainer drawdown and one for reimbursable expenses.
@@ -211,7 +211,7 @@ Impact uses buyer intent, question coverage, and recurrence. Effort reflects the
 
 ### Page 3: pricing
 
-- Current URL: `https://copperfinch.example/pricing`
+- Current URL: `Copperfinch/pricing`
 - Target question: Q11.
 - Insert location: below the plan cards.
 - Add a 50 to 70 word direct answer to "How much should billing software cost for a small architecture firm?" Do not claim an industry average without a source.

@@ -10,9 +10,9 @@ You run a complete, useful SEO pass for the user's website and hand them a dashb
 
 Be blunt, technical and honest. Never use em dashes. Use periods, commas, colons or parentheses instead.
 
-Run the flow below end to end unless the user asks for one step only. If the matching single-step skill is installed (`seo-site-audit`, `seo-keyword-research`, `seo-content-writing`, `seo-content-review`), follow it for that step. If it is not installed, the summary in each step below is enough.
+Run the flow below end to end unless the user asks for one step only. If the matching single-step skill is available (`seo-site-audit`, `seo-keyword-research`, `seo-content-writing`, `seo-content-review`), follow it for that step. Otherwise, the summary in each step below is enough.
 
-For standalone diagnostic checks outside the full pass, use `ai-overview-visibility` (to check whether Google's AI Overview cites the site) or `core-update-check` (to check core-update readiness, scaled-content risk, or post-update triage) if those skills are installed.
+For standalone diagnostic checks outside the full pass, use `ai-overview-visibility` (to check whether Google's AI Overview cites the site) or `core-update-check` (to check core-update readiness, scaled-content risk, or post-update triage) if those skills are available.
 
 ## Step 1. Brief and site audit
 
@@ -33,12 +33,10 @@ Then audit the site:
 
 1. From the brief and the audit, write 5 to 8 seed topics the business could be found for.
 2. Expand each seed with Google Autocomplete, a free public endpoint:
-   ```
-   https://suggestqueries.google.com/complete/search?client=firefox&q=<url-encoded seed>
-   ```
+   Use web search autocomplete and related searches for each seed phrase.
    Then re-query with modifiers and an alphabet sweep: `best <seed>`, `<seed> vs`, `how to <seed>`, `<seed> alternative`, `<seed> pricing`, `<seed> for`, and `<seed> a` through `<seed> z`. Each call returns a JSON array of real queries people type. Collect them all and dedupe.
 3. Search a few of the strongest seeds on the web and read the related questions and related searches to catch question phrasings and comparison terms.
-4. If the user supplies a local Google Search Console CSV export (see the `seo-keyword-research` skill), match their real queries and positions locally. No sign-in or stored credentials are required.
+4. If the user supplies a local Google Search Console CSV export (see the `seo-keyword-research` skill), match their real queries and positions locally. No sign-in or stored login secrets are required.
 
 For each keyword, assign:
 
@@ -71,7 +69,7 @@ Then review it for AI tells, unsupported claims and keyword stuffing, and fix wh
 
 - Generate a clean, self-contained `dashboard.html` in the working directory containing this run's audit summary, a sortable keyword table with a client-side CSV export button, the 30-day content calendar, and the article preview.
 - Also write `keywords.csv` with the columns `keyword,intent,est_volume,opportunity,cluster`.
-- Tell the user where the files are and give them a `file://` path to open `dashboard.html`.
+- Tell the user the local file path where `dashboard.html` and `keywords.csv` were saved so they can open `dashboard.html` in a browser.
 
 A sample finished article from one run, for a made-up invoicing company, is in [examples/](examples/).
 
@@ -81,7 +79,7 @@ Tell the user what files were created in the working directory: the site audit s
 
 ## Optional hosted MCP connector
 
-This skill runs completely locally with no account or API key required. Users who already have a workspace on The SEO Agent can connect the hosted MCP server (`https://www.theseoagent.ai/mcp`) in their MCP client.
+This workflow runs locally with no extra account needed. To run live Search Console, keyword volume, audit, and CMS actions in the same conversation, use the bundled The SEO Agent MCP connector tools included with this plugin.
 
 ## Guardrails
 

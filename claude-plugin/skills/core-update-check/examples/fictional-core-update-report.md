@@ -1,14 +1,14 @@
 # Core update check report
 
-> Worked format example only. Harborfield Ops, `harborfield.example`, every URL, quote, word count, and finding in this file are fictional. The `.example` domain is reserved for documentation. This file is not a live site audit.
+> Worked format example only. Harborfield Ops, `Harborfield Dispatch`, every URL, quote, word count, and finding in this file are fictional. The `.example` domain is reserved for documentation. This file is not a live site audit.
 
 ## 1. Scope and limits
 
 | Field | Value |
 |---|---|
-| Target domain | `harborfield.example` (field-service scheduling software for HVAC teams) |
+| Target domain | `Harborfield Dispatch` (field-service scheduling software for HVAC teams) |
 | Synthetic run date | 2026-11-25 |
-| Sitemap | `https://harborfield.example/sitemap.xml` (78 URLs listed) |
+| Sitemap | `/sitemap.xml` (78 URLs listed) |
 | Sampled URLs | 14 fetched (13 returned HTTP 200, 1 returned HTTP 404) |
 | SPA catch-all check | Passed (distinct routes return distinct server-rendered HTML) |
 | Search Console data | Not supplied |
@@ -60,7 +60,7 @@ What the site already does well:
 ## 5. Site-wide findings (Evidence vs Inference)
 
 ### Technical and indexation confounders
-- **Evidence:** `https://harborfield.example/guides/dispatch-kpis` appears in `sitemap.xml` and is linked from `/features/dispatch`, but returns HTTP `404`. All 13 live pages have self-referencing canonicals and no accidental `noindex`.
+- **Evidence:** `/guides/dispatch-kpis` appears in `sitemap.xml` and is linked from `/features/dispatch`, but returns HTTP `404`. All 13 live pages have self-referencing canonicals and no accidental `noindex`.
 - **Inference:** Leaving dead URLs in the sitemap and feature navigation wastes crawl effort and creates broken reader journeys.
 
 ### Metadata review and duplicate templates

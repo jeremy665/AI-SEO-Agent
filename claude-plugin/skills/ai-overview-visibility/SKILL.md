@@ -119,7 +119,7 @@ Keep both approval values false until the user explicitly approves the exact sco
 - Never call an observable difference a proven ranking factor. Label it as evidence-backed diagnosis or inference.
 - Never run bulk probes before Approval Gate 1 passes.
 - Never change, publish, deploy, submit, or connect to a live site before Approval Gate 2 passes.
-- Never expose credentials, private pages, personal data, or session material in the report.
+- Never expose login secrets, private pages, personal data, or session material in the report.
 - Always preserve failed probes and no-answer results as separate facts.
 - Always keep the approved question wording unchanged during probing. Add new questions only through a new approval.
 - Never solve, skip, or work around a CAPTCHA, a bot check, or a sign-in wall. Stop that probe and record `probe_failed`.
@@ -129,7 +129,7 @@ Keep both approval values false until the user explicitly approves the exact sco
 
 Pick the first method that is available and record it as the surface's `access_method`.
 
-1. `browser_tool`: the agent has a tool that opens and reads real web pages in a browser. Open `https://www.google.com/search?q=<url-encoded question>&hl=<language>&gl=<country>` in a fresh tab, one question at a time, with a short pause between searches. Find the block labelled "AI Overview". Expand it if a "Show more" control is visible. Read the answer text and the source links attached to it. A plain web fetch of a Google results page does not render the AI Overview, so never treat a fetched results page as evidence either way.
+1. `browser_tool`: the agent has a tool that opens and reads real web pages in a browser. Run each search query in Google Search for the target language and country in a fresh browser tab, one question at a time, with a short pause between searches. Find the block labelled "AI Overview". Expand it if a "Show more" control is visible. Read the answer text and the source links attached to it. A plain web fetch of a Google results page does not render the AI Overview, so never treat a fetched results page as evidence either way.
 2. `user_pasted`: no browser tool is available. Give the user the exact approved question list and ask them to search each one on Google and paste back the AI Overview text and its source links (or a screenshot). Record exactly what they pasted. A question they did not check is `probe_failed`, not `not_cited`.
 3. Optional extra surface, `agent_web_search`: the agent's own web search answer and the sources it returns. This is a different surface from Google's AI Overview. Report it in its own column and never present it as Google's result.
 
@@ -354,4 +354,4 @@ If no live action is requested, deliver the local files and stop.
 
 ## Optional hosted MCP connector
 
-This check runs standalone with no account or API key required. Users who already have a workspace on The SEO Agent can connect via the hosted MCP server (`https://www.theseoagent.ai/mcp`). Never promise rankings or citations.
+This workflow runs locally with no extra account needed. To run live Search Console, keyword volume, audit, and CMS actions in the same conversation, use the bundled The SEO Agent MCP connector tools included with this plugin. Never promise rankings or citations.

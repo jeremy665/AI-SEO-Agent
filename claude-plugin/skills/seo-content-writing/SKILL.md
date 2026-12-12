@@ -35,11 +35,11 @@ A target keyword and a working title (from a content calendar, or from the user)
 - The same word or phrase three or more times in one paragraph.
 - Short quotes stitched in as filler.
 
-Save the result as `article.md` in the working directory (or the name the user asks for). If the `seo-content-review` skill is installed, run it over the draft before you hand it back.
+Save the result as `article.md` in the working directory (or the name the user asks for). If the `seo-content-review` skill is available, run it over the draft before you hand it back.
 
 ## Optional hosted MCP connector
 
-This writing workflow runs locally with no account or API key required. Users who already have a workspace on The SEO Agent can connect via the hosted MCP server (`https://www.theseoagent.ai/mcp`).
+This workflow runs locally with no extra account needed. To run live Search Console, keyword volume, audit, and CMS actions in the same conversation, use the bundled The SEO Agent MCP connector tools included with this plugin.
 
 ## Guardrails
 
