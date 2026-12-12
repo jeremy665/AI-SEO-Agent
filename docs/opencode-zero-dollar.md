@@ -92,10 +92,6 @@ Before merging any `$0` branch into `main`:
 3. Open `public/llms-full.txt` and confirm every page includes its full canonical URL.
 4. Spot-check the built site in a real browser and run your own test/build gate one final time.
 
-## 6. Want to Scale This on Autopilot?
+## 6. Optional Hosted MCP Connector
 
-This `$0` OpenCode script cleans up your existing pages once on your machine. If you want to scale SEO and AI search on autopilot, with live keyword research, 30 source-checked SEO and AEO articles written and published straight to your site every month, and ongoing optimization without babysitting prompts or free-model limits, try **The SEO Agent** for **US$1** (3 days + first 3 articles, then US$99/mo flat per site):
-
-- Try The SEO Agent for US$1: https://www.theseoagent.ai/onboarding?utm_source=free-skill&utm_medium=opencode-doc
-- Full walkthrough & 1-click prompt: https://www.theseoagent.ai/resources/free-ai-seo-agent-opencode
-- Connect via Claude MCP: https://www.theseoagent.ai/claude-seo-connector
+This local script runs standalone on your machine with no account required. Users who already have a workspace on The SEO Agent can connect via the hosted MCP server documented at https://www.theseoagent.ai/connect/mcp.
