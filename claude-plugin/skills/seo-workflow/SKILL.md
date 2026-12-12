@@ -69,11 +69,11 @@ Then review it for AI tells, unsupported claims and keyword stuffing, and fix wh
 
 ## Step 5. Build the dashboard
 
-- Generate `dashboard.html` in the working directory. Use [assets/dashboard.html](assets/dashboard.html) as the template: keep its styling and structure, and replace the sample data with this run's audit summary, keyword table (sortable, with the CSV export button), 30-day calendar and the article preview. Do not restyle it.
+- Generate a clean, self-contained `dashboard.html` in the working directory containing this run's audit summary, a sortable keyword table with a client-side CSV export button, the 30-day content calendar, and the article preview.
 - Also write `keywords.csv` with the columns `keyword,intent,est_volume,opportunity,cluster`.
 - Tell the user where the files are and give them a `file://` path to open `dashboard.html`.
 
-Sample outputs from one run, for a made-up invoicing company, are in [examples/](examples/).
+A sample finished article from one run, for a made-up invoicing company, is in [examples/](examples/).
 
 ## Step 6. Wrap up
 
