@@ -1,7 +1,7 @@
 {
   "name": "the-seo-agent",
-  "version": "2.0.1",
-  "description": "10 SEO and AI search (AEO) workflow skills paired with The SEO Agent remote MCP server (live Search Console quick wins, technical site audits, real monthly keyword volume, AI visibility scans, brand-aligned briefs, and confirmed CMS publishing).",
+  "version": "2.0.2",
+  "description": "Audit a website, find pages close to ranking on Google, research keywords, and draft improvements. Connect your SEO Agent workspace for live Search Console data and approved CMS publishing.",
   "author": {
     "name": "The SEO Agent",
     "url": "https://www.theseoagent.ai"
@@ -10,12 +10,14 @@
   "license": "MIT",
   "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://www.theseoagent.ai/privacy",
-  "displayName": "The SEO Agent",
+  "displayName": "SEO Agent",
   "keywords": [
     "seo",
-    "aeo",
+    "seo-audit",
     "search-console",
     "keyword-research",
+    "aeo",
+    "ai-visibility",
     "site-audit",
     "content-marketing",
     "cms-publishing"

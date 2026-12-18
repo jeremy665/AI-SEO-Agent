@@ -1,21 +1,26 @@
-# The SEO Agent Plugin for Claude
+# SEO Agent Plugin for Claude
 
-Run complete SEO and AI search (AEO) workflows inside Claude using 10 structured workflow skills paired with **The SEO Agent** remote MCP server.
+Audit a website, find pages close to ranking on Google, research keywords, and draft improvements inside Claude. All 10 SEO and AI search (AEO) skills work standalone on public pages, and pair with **The SEO Agent** remote MCP server when you connect your workspace for live Google Search Console data and approved CMS publishing.
 
-## What is included
+## Core workflows (start here)
 
-- **Remote MCP Server (`the-seo-agent`):** OAuth 2.1 Streamable HTTP server with 23 read and write tools (zero delete tools) for Google Search Console quick wins, technical site audits, real monthly search volume and keyword difficulty, AI search visibility scans, brand-aligned article briefs, workspace drafts, and two-step confirmed CMS publishing.
-- **10 SEO & AEO Skills:**
-  - `seo-site-audit`: Technical, content, and ranking audit diagnosis with ranked fixes
-  - `ai-overview-visibility`: AI answer engine citation gap audit and rewrite plan
-  - `core-update-check`: Traffic drop diagnosis and page-level recovery workflow
-  - `seo-keyword-research`: Demand-verified keyword discovery and content calendar prioritization
-  - `seo-content-writing`: Brand-voice drafting grounded in verified internal links
-  - `seo-content-review`: Pre-publish editorial, citation, and SEO quality review
-  - `seo-publish`: Two-step preview-and-confirm CMS and repository publishing checklist
-  - `seo-article-export`: Clean Markdown and frontmatter export for static sites and CMS workflows
-  - `seo-backlink-swaps`: Relevant partner outreach and link-opportunity evaluation
-  - `seo-workflow`: End-to-end weekly SEO operating cadence
+- `seo-site-audit`: Technical, content, and on-page audit diagnosis with concrete URL-level fixes (works standalone on any public site, or with your connected workspace audit)
+- `seo-keyword-research`: Demand-verified keyword discovery, intent classification, and content prioritization (standalone public signals, or live measured monthly volume and difficulty when connected)
+- `seo-workflow`: End-to-end weekly SEO operating cadence combining site health, priority opportunities, and next actions
+- `ai-overview-visibility`: AI answer engine citation gap audit comparing which pages Google AI Overviews cite and what to fix
+
+## Specialist skills
+
+- `core-update-check`: Traffic drop diagnosis and page-level recovery workflow
+- `seo-content-writing`: Brand-voice drafting grounded in verified internal links
+- `seo-content-review`: Pre-publish editorial, citation, and SEO quality review
+- `seo-publish`: Two-step preview-and-confirm CMS and repository publishing checklist
+- `seo-article-export`: Clean Markdown and frontmatter export for static sites and CMS workflows
+- `seo-backlink-swaps`: Relevant partner outreach and link-opportunity evaluation
+
+## Remote MCP server (`the-seo-agent`)
+
+- OAuth 2.1 Streamable HTTP server with 23 read and write tools (zero delete tools) for Google Search Console quick wins, technical site audits, real monthly search volume and keyword difficulty, AI search visibility scans, brand-aligned article briefs, workspace drafts, and two-step confirmed CMS publishing.
 
 ## Authentication & Privacy
 
