@@ -6,9 +6,13 @@ license: MIT
 
 # SEO site audit
 
-Find what is holding a site back in search, using only web fetch and a shell against the live site. Free, no key, no account. This skill never calls The SEO Agent's servers or any paid API.
+Find what is holding a site back in search. When the bundled `the-seo-agent` MCP connector is available, use measured site-audit data first (`get_site_audit` for a connected workspace, or `preview_site_seo` for a quick public check of a URL). If the connector is unavailable or the user prefers a local pass, fall back to inspecting public pages directly via web fetch and clearly label crawl-only checks.
 
 ## Steps
+
+0. **Check measured audit data first (bundled `the-seo-agent` MCP server).**
+   - If the `the-seo-agent` connector is enabled, call `get_site_audit` for a connected workspace (or `preview_site_seo` for a public URL check) to get verified technical issues, AI crawler status, and crawl findings before manually sampling HTML.
+   - If the connector is unavailable or declined, proceed with steps 1 to 4 using public page inspection.
 
 1. **List the site's pages.**
    - Inspect the site root sitemap (`/sitemap.xml` and `/sitemap_index.xml`), following any nested sitemaps to collect page paths.

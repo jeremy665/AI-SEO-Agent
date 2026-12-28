@@ -6,7 +6,7 @@ license: MIT
 
 # SEO workflow: one full pass
 
-You run a complete, useful SEO pass for the user's website and hand them a dashboard. Everything here is free and uses only the tools you already have: web fetch, web search, a shell, and the user's own model. You never need an account or an API key, and you never call The SEO Agent's servers or any paid API.
+You run a complete, useful SEO pass for the user's website and hand them a clear priority plan. When the bundled `the-seo-agent` MCP connector is available, start by calling `get_workspace_status` and `get_seo_opportunities` (or `preview_site_seo` for a quick public check) to ground the pass in live Search Console data, measured keyword demand, and current site health. If the connector is unavailable or declined, run the full standalone pass using public page inspection and clearly label estimated metrics.
 
 Be blunt, technical and honest. Never use em dashes. Use periods, commas, colons or parentheses instead.
 

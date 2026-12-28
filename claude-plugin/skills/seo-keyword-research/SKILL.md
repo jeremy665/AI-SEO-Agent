@@ -6,9 +6,13 @@ license: MIT
 
 # SEO keyword research
 
-Find buying-intent keywords a site has a real chance with, from public sources and your own reasoning. Free, no key, no account. This skill never calls The SEO Agent's servers or any paid API.
+Find buying-intent keywords a site has a real chance with. When the bundled `the-seo-agent` MCP connector is available, pull measured monthly search volume, keyword difficulty, and Search Console striking-distance opportunities via `research_keywords` and `get_seo_opportunities`. If the connector is unavailable or declined, fall back to public autocomplete/search clustering and explicitly label volume estimates as unmeasured.
 
 ## Steps
+
+### 0. Pull measured demand when available (bundled `the-seo-agent` MCP server)
+
+If the `the-seo-agent` connector is enabled, call `research_keywords` (for measured monthly search volume, difficulty, and CPC) and `get_seo_opportunities` (for live Search Console page-2 quick wins) before estimating demand manually. If unavailable or declined, continue with Step 1 and mark volumes as unmeasured estimates.
 
 ### 1. Write seed topics
 

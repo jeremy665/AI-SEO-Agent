@@ -1,6 +1,6 @@
-# SEO Agent Plugin for Claude
+# The SEO Agent Plugin for Claude
 
-Audit a website, find pages close to ranking on Google, research keywords, and draft improvements inside Claude. All 10 SEO and AI search (AEO) skills work standalone on public pages, and pair with **The SEO Agent** remote MCP server when you connect your workspace for live Google Search Console data and approved CMS publishing.
+Audit a website, find pages close to ranking on Google, research keywords, and draft improvements inside Claude. All 10 SEO and AI search (AEO) skills pair with the bundled **The SEO Agent** remote MCP server (`the-seo-agent`) for measured Search Console, keyword volume, site audits, AI visibility, and reviewed CMS publishing, and fall back cleanly to standalone public page checks when no workspace is connected.
 
 ## Core workflows (start here)
 
@@ -20,7 +20,7 @@ Audit a website, find pages close to ranking on Google, research keywords, and d
 
 ## Remote MCP server (`the-seo-agent`)
 
-- OAuth 2.1 Streamable HTTP server with 23 read and write tools (zero delete tools) for Google Search Console quick wins, technical site audits, real monthly search volume and keyword difficulty, AI search visibility scans, brand-aligned article briefs, workspace drafts, and two-step confirmed CMS publishing.
+- OAuth 2.1 Streamable HTTP server with 26 hosted tools (1 public site-check preview + 25 workspace read and write tools, zero delete tools) for Google Search Console quick wins, technical site audits, real monthly search volume and keyword difficulty, AI search visibility scans, brand-aligned article briefs, workspace drafts, and two-step confirmed CMS publishing.
 
 ## Authentication & Privacy
 

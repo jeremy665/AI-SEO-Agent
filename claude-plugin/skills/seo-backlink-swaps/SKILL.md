@@ -6,7 +6,7 @@ license: MIT
 
 # SEO backlink swaps
 
-Find relevant sites to approach for a link swap, using web search. Free, no key, no account. This skill never calls The SEO Agent's servers or any paid API.
+Find relevant sites to approach for a link swap. When the bundled `the-seo-agent` MCP connector is available, call `find_link_exchange_sites` first to surface vetted niche partners and directories (keep listed partners separate from independent sites, and always ask the user before calling `manage_link_exchange`). If the connector is unavailable or declined, fall back to public web search prospecting.
 
 Be honest about the limit: you can find and qualify candidates, but you cannot arrange a real exchange on the user's behalf.
 

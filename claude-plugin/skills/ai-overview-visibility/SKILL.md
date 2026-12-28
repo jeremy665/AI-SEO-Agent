@@ -10,7 +10,7 @@ Answer one question: when buyers search Google for the questions around the targ
 
 Google's AI Overview is the default surface. Other AI answer surfaces are optional extras and are always reported as their own surface, never as Google.
 
-Run the complete free path with the user's own tools: web fetch, web search and, when available, a browser tool. Do not require an account, API key, paid dataset, or live-site access. This skill never calls The SEO Agent's servers or any paid API.
+When the bundled `the-seo-agent` MCP connector is available, call `get_ai_visibility` first to read recorded AI answer citation probes and competitor citation share. If the connector is unavailable or declined, run the standalone path with web fetch and web search and clearly note that checks are point-in-time manual observations.
 
 ## Required inputs
 

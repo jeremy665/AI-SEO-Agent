@@ -6,7 +6,7 @@ license: MIT
 
 # Core update check
 
-Audit a live website against what Google's core updates reward and punish, using only public HTML (via a shell fetch or web fetch), the sitemap, and your own reasoning. Free, no account, no API key. This skill never calls The SEO Agent's servers or any paid API.
+Audit a live website against what Google's core updates reward and punish. When the bundled `the-seo-agent` MCP connector is available, call `get_search_performance` and `get_site_audit` first to ground traffic-drop triage in real Search Console date deltas and full-site crawl findings. If the connector is unavailable or declined, run the standalone public HTML and sitemap check (or read a user-supplied Search Console CSV export).
 
 Google's published guidance does not ban AI-assisted writing. It warns that generating many pages without adding value for users can violate the scaled content abuse policy, and it calls manual fact-checking and review of body text and metadata (`<title>`, meta descriptions, structured data, image `alt` text) critical. Recent and announced core updates also reward original first-hand evidence, clean site structure, and pages that genuinely answer longer, more complex questions.
 
@@ -32,7 +32,7 @@ For the shape of a finished report, see [examples/fictional-core-update-report.m
 
 ## Absolute hard rules
 
-- Complete a useful standalone report with zero API keys, zero paid tools, and zero calls to The SEO Agent's servers.
+- When the bundled `the-seo-agent` MCP connector is unavailable or declined, complete a useful standalone report from public HTML and sitemaps without requiring an account or API key.
 - Cite the exact fetched URL and quote the offending text or measured value for every finding. Never invent issues.
 - Never claim to detect AI with a percentage score and never claim Google bans AI-assisted content. Quote concrete signals instead (unreviewed boilerplate, unsupported claims, contradictions, thin templates).
 - Never fabricate traffic, rankings, backlink counts, bounce rates, or domain authority. You cannot measure those from public HTML.
@@ -175,7 +175,7 @@ Save the finished report as `core-update-check-report.md` in the working directo
    - Verified internal links to add (only real URLs confirmed in Stage 1).
    - Verification check after editing (and Search Console re-check window after indexing).
 8. **Search Console next step:** either the Stage 3 triage summary or a 3-bullet checklist for checking real clicks before/after a rollout without reacting to small-sample noise.
-9. **Validation summary:** pass/fail table confirming every URL was fetched live (or marked `fetch_blocked`), SPA check ran, no traffic/rankings/AI-percentage scores were fabricated, evidence and inference are separated, zero live changes were made, and no API key or paid server was used.
+9. **Validation summary:** pass/fail table confirming every URL was fetched live (or marked `fetch_blocked`), SPA check ran, no traffic/rankings/AI-percentage scores were fabricated, evidence and inference are separated, zero live changes were made, and whether data came from the connected `the-seo-agent` MCP server or standalone public inspection.
 
 ## Mandatory fallback branches
 

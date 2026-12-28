@@ -6,7 +6,7 @@ license: MIT
 
 # SEO content writing
 
-Write one complete, fact-checked article, ready to publish. Free, no key, no account. This skill never calls The SEO Agent's servers or any paid API.
+Write one complete, fact-checked article, ready to publish. When the bundled `the-seo-agent` MCP connector is available, call `get_article_brief` first to load the site's brand voice, writing rules, verified internal links, and duplicate check (and optionally `save_article` to save the finished draft in the workspace). If the connector is unavailable or declined, write the article standalone using the user's brief and public pages.
 
 ## Inputs
 

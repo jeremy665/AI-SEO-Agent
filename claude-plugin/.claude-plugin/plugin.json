@@ -1,7 +1,7 @@
 {
   "name": "the-seo-agent",
-  "version": "2.0.2",
-  "description": "Audit a website, find pages close to ranking on Google, research keywords, and draft improvements. Connect your SEO Agent workspace for live Search Console data and approved CMS publishing.",
+  "version": "2.0.3",
+  "description": "Audit a website, find pages close to ranking on Google, research keywords, and draft improvements. Connect your The SEO Agent workspace for live Search Console data and approved CMS publishing.",
   "author": {
     "name": "The SEO Agent",
     "url": "https://www.theseoagent.ai"
@@ -10,7 +10,7 @@
   "license": "MIT",
   "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://www.theseoagent.ai/privacy",
-  "displayName": "SEO Agent",
+  "displayName": "The SEO Agent",
   "keywords": [
     "seo",
     "seo-audit",
