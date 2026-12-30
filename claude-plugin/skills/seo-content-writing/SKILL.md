@@ -6,7 +6,7 @@ license: MIT
 
 # SEO content writing
 
-Write one complete, fact-checked article, ready to publish. When the bundled `the-seo-agent` MCP connector is available, call `get_article_brief` first to load the site's brand voice, writing rules, verified internal links, and duplicate check (and optionally `save_article` to save the finished draft in the workspace). If the connector is unavailable or declined, write the article standalone using the user's brief and public pages.
+Write one complete, fact-checked article, ready to publish. If the user already has the bundled `the-seo-agent` MCP connector connected and enabled, call `get_article_brief` first to load the site's brand voice, writing rules, verified internal links, and duplicate check (and ask before calling `save_article` to save the finished draft in the workspace). If no workspace is connected, permissions are unavailable, or the user declines remote tools, write the article standalone using the user's brief and public pages.
 
 ## Inputs
 

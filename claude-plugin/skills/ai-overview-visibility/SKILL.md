@@ -10,7 +10,7 @@ Answer one question: when buyers search Google for the questions around the targ
 
 Google's AI Overview is the default surface. Other AI answer surfaces are optional extras and are always reported as their own surface, never as Google.
 
-When the bundled `the-seo-agent` MCP connector is available, call `get_ai_visibility` first to read recorded AI answer citation probes and competitor citation share. If the connector is unavailable or declined, run the standalone path with web fetch and web search and clearly note that checks are point-in-time manual observations.
+If the user already has the bundled `the-seo-agent` MCP connector connected and enabled, call `get_ai_visibility` first to read recorded AI answer citation probes and competitor citation share. Otherwise (if no workspace is connected, permissions are unavailable, or the user prefers a local run), run the standalone path with web fetch and web search and clearly note that checks are point-in-time manual observations.
 
 ## Required inputs
 
@@ -123,7 +123,7 @@ Keep both approval values false until the user explicitly approves the exact sco
 - Always preserve failed probes and no-answer results as separate facts.
 - Always keep the approved question wording unchanged during probing. Add new questions only through a new approval.
 - Never solve, skip, or work around a CAPTCHA, a bot check, or a sign-in wall. Stop that probe and record `probe_failed`.
-- Never call The SEO Agent's API or any other paid service from this skill.
+- On the standalone path (when the bundled `the-seo-agent` MCP connector is not connected or is declined), complete the report locally without calling any external paid API.
 
 ## How to read Google's AI Overview
 

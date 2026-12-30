@@ -6,13 +6,19 @@ license: MIT
 
 # SEO site audit
 
-Find what is holding a site back in search. When the bundled `the-seo-agent` MCP connector is available, use measured site-audit data first (`get_site_audit` for a connected workspace, or `preview_site_seo` for a quick public check of a URL). If the connector is unavailable or the user prefers a local pass, fall back to inspecting public pages directly via web fetch and clearly label crawl-only checks.
+Find what is holding a site back in search. Choose the data source in this order:
+- If the user declines remote tools, asks for a local standalone pass, or lacks remote permissions, inspect public pages directly via web fetch and clearly label crawl-only checks.
+- Otherwise, if the user already has a connected `the-seo-agent` workspace, call `get_site_audit` (or `get_workspace_status` for a saved preview) to inspect measured technical and crawl data first.
+- Otherwise, if the user explicitly asks for a quick public check of a specific URL, you may call `preview_site_seo` for a bounded read-only public check.
+- Otherwise, inspect public pages directly via web fetch and clearly label crawl-only checks.
 
 ## Steps
 
-0. **Check measured audit data first (bundled `the-seo-agent` MCP server).**
-   - If the `the-seo-agent` connector is enabled, call `get_site_audit` for a connected workspace (or `preview_site_seo` for a public URL check) to get verified technical issues, AI crawler status, and crawl findings before manually sampling HTML.
-   - If the connector is unavailable or declined, proceed with steps 1 to 4 using public page inspection.
+0. **Select the audit data source (standalone or bundled `the-seo-agent` MCP server).**
+   - Explicit local pass, declined remote tools, or unavailable permissions: skip remote MCP calls and proceed directly with steps 1 to 4 using public page inspection.
+   - Connected workspace: call `get_site_audit` (or `get_workspace_status` for a saved preview) to read verified technical issues, AI crawler status, and crawl findings before manually sampling HTML.
+   - Explicit public URL preview (no connected workspace): you may call `preview_site_seo` for a bounded read-only public check.
+   - Disconnected fallback: proceed directly with steps 1 to 4 using public page inspection.
 
 1. **List the site's pages.**
    - Inspect the site root sitemap (`/sitemap.xml` and `/sitemap_index.xml`), following any nested sitemaps to collect page paths.

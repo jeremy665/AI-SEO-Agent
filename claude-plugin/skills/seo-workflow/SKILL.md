@@ -6,7 +6,11 @@ license: MIT
 
 # SEO workflow: one full pass
 
-You run a complete, useful SEO pass for the user's website and hand them a clear priority plan. When the bundled `the-seo-agent` MCP connector is available, start by calling `get_workspace_status` and `get_seo_opportunities` (or `preview_site_seo` for a quick public check) to ground the pass in live Search Console data, measured keyword demand, and current site health. If the connector is unavailable or declined, run the full standalone pass using public page inspection and clearly label estimated metrics.
+You run a complete, useful SEO pass for the user's website and hand them a clear priority plan. Choose the data source in this order:
+- If the user declines remote tools, asks for a local standalone pass, or lacks remote permissions, skip remote MCP calls and run the full standalone pass using public page inspection with clearly labeled estimated metrics.
+- Otherwise, if the user already has a connected `the-seo-agent` workspace, call `get_workspace_status` and `get_seo_opportunities` (plus `research_keywords` in Step 2) to ground the pass in live Search Console data, measured keyword demand, and current site health.
+- Otherwise, if the user explicitly asks for a quick public check of a specific URL, you may call `preview_site_seo` for bounded read-only public site evidence.
+- Otherwise, run the full standalone pass using public page inspection and clearly label estimated metrics.
 
 Be blunt, technical and honest. Never use em dashes. Use periods, commas, colons or parentheses instead.
 
@@ -41,8 +45,8 @@ Then audit the site:
 For each keyword, assign:
 
 - **Intent**: BUY (pricing, buy, best, alternative, vs, brand plus product), COMPARE (review, comparison), LEARN (how to, what is, guide), or NAVIGATE (someone's brand name on its own: drop these).
-- **Opportunity, 0 to 100**: you do not have measured volume, so estimate. Opportunity rises with buying intent and specificity and falls with obvious competition. A broad single word is out of reach; a specific multi-word commercial phrase is often reachable.
-- **est_volume**: a rough bucket (High, Medium, Low). Always label it as an estimate.
+- **Opportunity, 0 to 100**: when `research_keywords` returned measured monthly volume and difficulty, ground the score in those numbers; otherwise estimate. Opportunity rises with buying intent and specificity and falls with obvious competition. A broad single word is out of reach; a specific multi-word commercial phrase is often reachable.
+- **volume / est_volume**: preserve measured monthly volume (labeled `measured`) when returned by `research_keywords`; otherwise use a rough bucket (High, Medium, Low) and always label it as an estimate.
 
 Keep the best 40 to 60 keywords. Drop NAVIGATE terms and anything unrelated to what they sell.
 
@@ -68,14 +72,14 @@ Then review it for AI tells, unsupported claims and keyword stuffing, and fix wh
 ## Step 5. Build the dashboard
 
 - Generate a clean, self-contained `dashboard.html` in the working directory containing this run's audit summary, a sortable keyword table with a client-side CSV export button, the 30-day content calendar, and the article preview.
-- Also write `keywords.csv` with the columns `keyword,intent,est_volume,opportunity,cluster`.
+- Also write `keywords.csv` with the columns `keyword,intent,est_volume,opportunity,cluster` (or include measured volume clearly labeled when returned by `research_keywords`).
 - Tell the user the local file path where `dashboard.html` and `keywords.csv` were saved so they can open `dashboard.html` in a browser.
 
 A sample finished article from one run, for a made-up invoicing company, is in [examples/](examples/).
 
 ## Step 6. Wrap up
 
-Tell the user what files were created in the working directory: the site audit summary, keyword table (`keywords.csv`), 30-day calendar, finished article (`sample-article.md`), and local HTML report (`dashboard.html`). Note clearly that search volumes are estimates and that the remaining 29 planned articles can be drafted with `seo-content-writing` as needed.
+Tell the user what files were created in the working directory: the site audit summary, keyword table (`keywords.csv`), 30-day calendar, finished article (`sample-article.md`), and local HTML report (`dashboard.html`). Note clearly which search volumes are measured (from a connected workspace) versus estimated (on standalone runs), and that the remaining 29 planned articles can be drafted with `seo-content-writing` as needed.
 
 ## Optional hosted MCP connector
 
@@ -83,7 +87,7 @@ This workflow runs locally with no extra account needed. To run live Search Cons
 
 ## Guardrails
 
-- Everything in this skill is free and runs in the user's own agent. Never tell the user they need to pay or sign up to get these outputs.
+- The full standalone pass runs locally in the user's own agent with no account or API key required. Never tell the user they need to pay or sign up to complete a standalone pass.
 - Always label estimated volume as estimated.
 - Never fabricate data, sources, rankings or backlinks, and never promise rankings.
 - Never use em dashes anywhere in user-facing output, including the article.
